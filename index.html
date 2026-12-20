@@ -1,3 +1,4 @@
+HTML
 
 <!DOCTYPE html>
 <html lang="en">
@@ -5,97 +6,361 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Education Hub</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17233c}
-header{background:#123c78;color:white;padding:25px 18px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5fb;
+ color:#17233c;
+}
+header{
+ background:linear-gradient(120deg,#092d62,#1765c1);
+ color:white;
+ padding:28px 18px;
+ text-align:center;
+}
 header h1{margin:0;font-size:25px}
 header p{margin-bottom:0}
-main{padding:18px;max-width:850px;margin:auto}
-.welcome{background:white;padding:20px;border-radius:14px;margin-bottom:20px}
+main{max-width:900px;margin:auto;padding:18px}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:14px;
+ margin-bottom:20px;
+ box-shadow:0 3px 12px #00000010;
+}
 h2{color:#123c78}
-.search{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:16px}
-.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.subject{background:white;border-radius:12px;padding:18px;text-align:center;border:1px solid #e1e6ef}
-.subject span{font-size:30px}
-.subject h3{margin-bottom:5px}
-button{background:#1765c1;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer}
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:1px solid #ccd5e2;
+ border-radius:8px;
+ font-size:16px;
+}
+button{
+ background:#1765c1;
+ color:white;
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ font-size:15px;
+ cursor:pointer;
+ margin:5px 2px;
+}
 button:hover{background:#0c4388}
-#lesson,#quiz{background:white;padding:20px;border-radius:12px;margin-top:20px}
-footer{text-align:center;padding:25px;color:#667}
-@media(min-width:600px){.subjects{grid-template-columns:repeat(3,1fr)}}
+.subjects{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.subject{
+ background:white;
+ padding:18px 8px;
+ text-align:center;
+ border-radius:12px;
+ border:1px solid #e1e6ef;
+}
+.subject span{font-size:30px}
+.subject h3{font-size:16px}
+#lessonImage,#previewImage{
+ width:100%;
+ max-height:350px;
+ object-fit:contain;
+ border-radius:10px;
+ margin-top:12px;
+}
+.lesson-item{
+ border-bottom:1px solid #ddd;
+ padding:12px 0;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#667;
+}
+.hidden{display:none}
+@media(min-width:600px){
+ .subjects{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>🎓 AHMED EDUCATION HUB</h1>
 <p>Learn Today, Lead Tomorrow!</p>
+<p>Quality Education for Nigerian Students</p>
 </header>
 
 <main>
-<section class="welcome">
+
+<section class="card">
 <h2>Welcome, Students!</h2>
-<p>Your online learning centre for Nigerian students.</p>
-<input class="search" id="search" placeholder="Search for a subject..." oninput="filterSubjects()">
+<p>Learn, practise and improve your knowledge every day.</p>
+
+<input id="studentName" placeholder="Enter your first name">
+<button onclick="registerStudent()">Enter Learning Hub</button>
+<p id="studentMessage"></p>
+
+<input id="search" placeholder="🔍 Search for a subject..."
+oninput="filterSubjects()">
 </section>
 
-<h2>Explore Subjects</h2>
+<section>
+<h2>📚 Explore Subjects</h2>
+
 <div class="subjects" id="subjects">
-<div class="subject"><span>📖</span><h3>English</h3><button onclick="showLesson('English')">Open lessons</button></div>
-<div class="subject"><span>➗</span><h3>Mathematics</h3><button onclick="showLesson('Mathematics')">Open lessons</button></div>
-<div class="subject"><span>🧬</span><h3>Biology</h3><button onclick="showLesson('Biology')">Open lessons</button></div>
-<div class="subject"><span>⚗️</span><h3>Chemistry</h3><button onclick="showLesson('Chemistry')">Open lessons</button></div>
-<div class="subject"><span>⚡</span><h3>Physics</h3><button onclick="showLesson('Physics')">Open lessons</button></div>
-<div class="subject"><span>💻</span><h3>Computer Studies</h3><button onclick="showLesson('Computer Studies')">Open lessons</button></div>
-<div class="subject"><span>🌍</span><h3>Geography</h3><button onclick="showLesson('Geography')">Open lessons</button></div>
-<div class="subject"><span>📜</span><h3>History</h3><button onclick="showLesson('History')">Open lessons</button></div>
-</div>
 
-<section id="lesson" hidden>
-<h2 id="lessonTitle"></h2>
-<p id="lessonText"></p>
-<button onclick="startQuiz()">Try a quiz</button>
+<div class="subject"><span>📖</span><h3>English</h3>
+<button onclick="showLesson('English')">Open lessons</button></div>
+
+<div class="subject"><span>➗</span><h3>Mathematics</h3>
+<button onclick="showLesson('Mathematics')">Open lessons</button></div>
+
+<div class="subject"><span>🧬</span><h3>Biology</h3>
+<button onclick="showLesson('Biology')">Open lessons</button></div>
+
+<div class="subject"><span>⚗️</span><h3>Chemistry</h3>
+<button onclick="showLesson('Chemistry')">Open lessons</button></div>
+
+<div class="subject"><span>⚡</span><h3>Physics</h3>
+<button onclick="showLesson('Physics')">Open lessons</button></div>
+
+<div class="subject"><span>💻</span><h3>Computer Studies</h3>
+<button onclick="showLesson('Computer Studies')">Open lessons</button></div>
+
+<div class="subject"><span>🌍</span><h3>Geography</h3>
+<button onclick="showLesson('Geography')">Open lessons</button></div>
+
+<div class="subject"><span>📜</span><h3>History</h3>
+<button onclick="showLesson('History')">Open lessons</button></div>
+
+</div>
 </section>
 
-<section id="quiz" hidden>
+<section id="lesson" class="card hidden">
+<h2 id="lessonTitle">Lessons</h2>
+<div id="lessonContent"></div>
+<img id="lessonImage" class="hidden" alt="Lesson image">
+<button onclick="startQuiz()">📝 Try a Quiz</button>
+</section>
+
+<section id="quiz" class="card hidden">
 <h2>Practice Quiz</h2>
 <p id="question">What is 2 + 2?</p>
+
 <button onclick="answer(4)">4</button>
 <button onclick="answer(5)">5</button>
 <button onclick="answer(6)">6</button>
+
 <p id="result"></p>
+<button onclick="startQuiz()">Try Again</button>
 </section>
+
+<section class="card">
+<h2>🖼️ Upload Lesson Images</h2>
+<p>Select an image to add to a lesson.</p>
+
+<select id="uploadSubject">
+<option>English</option>
+<option>Mathematics</option>
+<option>Biology</option>
+<option>Chemistry</option>
+<option>Physics</option>
+<option>Computer Studies</option>
+<option>Geography</option>
+<option>History</option>
+</select>
+
+<input id="imageTitle" placeholder="Lesson title">
+<textarea id="imageDescription"
+placeholder="Write your lesson notes here..." rows="4"></textarea>
+
+<label>Select an image:</label>
+<input type="file" id="imageFile" accept="image/*"
+onchange="previewUpload(event)">
+
+<img id="previewImage" class="hidden" alt="Image preview">
+
+<button onclick="saveLesson()">Save Lesson</button>
+<p id="uploadMessage"></p>
+</section>
+
+<section class="card">
+<h2>📚 Saved Lessons</h2>
+<div id="savedLessons"></div>
+</section>
+
 </main>
 
 <footer>
 <p>© 2026 Ahmed Education Hub</p>
 <p>Learning for every student.</p>
+<p>Designed to support Nigerian students.</p>
 </footer>
 
 <script>
+let selectedImage = "";
+let currentSubject = "";
+
+function registerStudent(){
+ let name=document.getElementById("studentName").value.trim();
+ if(!name){
+  alert("Please enter your first name");
+  return;
+ }
+ document.getElementById("studentMessage").innerText=
+ "Welcome, "+name+"! Start learning today.";
+}
+
 function filterSubjects(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.subject').forEach(s=>{
-s.style.display=s.innerText.toLowerCase().includes(q)?'block':'none';
-});
+ let q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".subject").forEach(s=>{
+  s.style.display=s.innerText.toLowerCase().includes(q)
+  ?"block":"none";
+ });
 }
+
+function getLessons(){
+ try{
+  return JSON.parse(localStorage.getItem("ahmedLessons")||"[]");
+ }catch(e){
+  return [];
+ }
+}
+
 function showLesson(subject){
-document.getElementById('lesson').hidden=false;
-document.getElementById('quiz').hidden=true;
-document.getElementById('lessonTitle').innerText=subject+' Lessons';
-document.getElementById('lessonText').innerText=
-'Welcome to '+subject+'. Study this subject regularly, read your notes and practise questions. More detailed lessons will be added.';
-document.getElementById('lesson').scrollIntoView({behavior:'smooth'});
+ currentSubject=subject;
+ document.getElementById("lesson").classList.remove("hidden");
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("lessonTitle").innerText=subject+" Lessons";
+
+ let lessons=getLessons().filter(x=>x.subject===subject);
+ let content=document.getElementById("lessonContent");
+ let image=document.getElementById("lessonImage");
+
+ if(lessons.length===0){
+  content.innerHTML="<p>Welcome to "+subject+
+  ". New lessons will be added soon. Please check again.</p>";
+  image.classList.add("hidden");
+ }else{
+  content.innerHTML="";
+  image.classList.add("hidden");
+
+  lessons.forEach(item=>{
+   let div=document.createElement("div");
+   div.className="lesson-item";
+   let title=document.createElement("h3");
+   title.textContent=item.title;
+   let description=document.createElement("p");
+   description.textContent=item.description;
+   div.append(title,description);
+   content.appendChild(div);
+
+   if(item.image){
+    let img=document.createElement("img");
+    img.src=item.image;
+    img.alt=item.title;
+    img.style.width="100%";
+    img.style.maxHeight="300px";
+    img.style.objectFit="contain";
+    content.appendChild(img);
+   }
+  });
+ }
+
+ document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
 }
+
+function previewUpload(event){
+ let file=event.target.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image file.");
+  event.target.value="";
+  return;
+ }
+
+ if(file.size>1024*1024){
+  alert("Please choose an image smaller than 1 MB.");
+  event.target.value="";
+  return;
+ }
+
+ let reader=new FileReader();
+ reader.onload=function(){
+  selectedImage=reader.result;
+  let preview=document.getElementById("previewImage");
+  preview.src=selectedImage;
+  preview.classList.remove("hidden");
+ };
+ reader.readAsDataURL(file);
+}
+
+function saveLesson(){
+ let subject=document.getElementById("uploadSubject").value;
+ let title=document.getElementById("imageTitle").value.trim();
+ let description=document.getElementById("imageDescription").value.trim();
+
+ if(!title || !description){
+  alert("Enter a lesson title and lesson notes.");
+  return;
+ }
+
+ let lessons=getLessons();
+ lessons.push({
+  subject:subject,
+  title:title,
+  description:description,
+  image:selectedImage
+ });
+
+ try{
+  localStorage.setItem("ahmedLessons",JSON.stringify(lessons));
+  document.getElementById("uploadMessage").innerText=
+  "Lesson saved successfully!";
+  document.getElementById("imageTitle").value="";
+  document.getElementById("imageDescription").value="";
+  document.getElementById("imageFile").value="";
+  document.getElementById("previewImage").classList.add("hidden");
+  selectedImage="";
+  displaySavedLessons();
+ }catch(e){
+  alert("Browser storage is full. Try a smaller image.");
+ }
+}
+
+function displaySavedLessons(){
+ let area=document.getElementById("savedLessons");
+ area.innerHTML="";
+ getLessons().forEach(item=>{
+  let div=document.createElement("div");
+  div.className="lesson-item";
+  let heading=document.createElement("h3");
+  heading.textContent=item.subject+" - "+item.title;
+  div.appendChild(heading);
+  area.appendChild(div);
+ });
+}
+
 function startQuiz(){
-document.getElementById('quiz').hidden=false;
-document.getElementById('result').innerText='';
-document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("result").innerText="";
+ document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
 }
+
 function answer(n){
-document.getElementById('result').innerText=
-n===4?'Correct! Well done!':'Not quite. Try again!';
+ document.getElementById("result").innerText=
+ n===4?"Correct! Well done!":"Not quite. Try again!";
 }
+
+displaySavedLessons();
 </script>
+
 </body>
 </html>
