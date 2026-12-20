@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Education Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17233c}
+header{background:#123c78;color:white;padding:25px 18px}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0}
+main{padding:18px;max-width:850px;margin:auto}
+.welcome{background:white;padding:20px;border-radius:14px;margin-bottom:20px}
+h2{color:#123c78}
+.search{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.subject{background:white;border-radius:12px;padding:18px;text-align:center;border:1px solid #e1e6ef}
+.subject span{font-size:30px}
+.subject h3{margin-bottom:5px}
+button{background:#1765c1;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer}
+button:hover{background:#0c4388}
+#lesson,#quiz{background:white;padding:20px;border-radius:12px;margin-top:20px}
+footer{text-align:center;padding:25px;color:#667}
+@media(min-width:600px){.subjects{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 AHMED EDUCATION HUB</h1>
+<p>Learn Today, Lead Tomorrow!</p>
+</header>
+
+<main>
+<section class="welcome">
+<h2>Welcome, Students!</h2>
+<p>Your online learning centre for Nigerian students.</p>
+<input class="search" id="search" placeholder="Search for a subject..." oninput="filterSubjects()">
+</section>
+
+<h2>Explore Subjects</h2>
+<div class="subjects" id="subjects">
+<div class="subject"><span>📖</span><h3>English</h3><button onclick="showLesson('English')">Open lessons</button></div>
+<div class="subject"><span>➗</span><h3>Mathematics</h3><button onclick="showLesson('Mathematics')">Open lessons</button></div>
+<div class="subject"><span>🧬</span><h3>Biology</h3><button onclick="showLesson('Biology')">Open lessons</button></div>
+<div class="subject"><span>⚗️</span><h3>Chemistry</h3><button onclick="showLesson('Chemistry')">Open lessons</button></div>
+<div class="subject"><span>⚡</span><h3>Physics</h3><button onclick="showLesson('Physics')">Open lessons</button></div>
+<div class="subject"><span>💻</span><h3>Computer Studies</h3><button onclick="showLesson('Computer Studies')">Open lessons</button></div>
+<div class="subject"><span>🌍</span><h3>Geography</h3><button onclick="showLesson('Geography')">Open lessons</button></div>
+<div class="subject"><span>📜</span><h3>History</h3><button onclick="showLesson('History')">Open lessons</button></div>
+</div>
+
+<section id="lesson" hidden>
+<h2 id="lessonTitle"></h2>
+<p id="lessonText"></p>
+<button onclick="startQuiz()">Try a quiz</button>
+</section>
+
+<section id="quiz" hidden>
+<h2>Practice Quiz</h2>
+<p id="question">What is 2 + 2?</p>
+<button onclick="answer(4)">4</button>
+<button onclick="answer(5)">5</button>
+<button onclick="answer(6)">6</button>
+<p id="result"></p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 Ahmed Education Hub</p>
+<p>Learning for every student.</p>
+</footer>
+
+<script>
+function filterSubjects(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.subject').forEach(s=>{
+s.style.display=s.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+function showLesson(subject){
+document.getElementById('lesson').hidden=false;
+document.getElementById('quiz').hidden=true;
+document.getElementById('lessonTitle').innerText=subject+' Lessons';
+document.getElementById('lessonText').innerText=
+'Welcome to '+subject+'. Study this subject regularly, read your notes and practise questions. More detailed lessons will be added.';
+document.getElementById('lesson').scrollIntoView({behavior:'smooth'});
+}
+function startQuiz(){
+document.getElementById('quiz').hidden=false;
+document.getElementById('result').innerText='';
+document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+function answer(n){
+document.getElementById('result').innerText=
+n===4?'Correct! Well done!':'Not quite. Try again!';
+}
+</script>
+</body>
+</html>
