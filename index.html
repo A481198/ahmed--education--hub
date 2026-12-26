@@ -6,174 +6,136 @@ HTML
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092d62">
-<meta name="description" content="Ahmed Education Hub - Education Without Limits. University learning, academic research and digital resources.">
+<meta name="description" content="Ahmed Education Hub - Open university education, research, digital library and academic resources for everyone.">
 <title>Ahmed Education Hub | Education Without Limits</title>
 
 <style>
-*{box-sizing:border-box}
-:root{
- --navy:#092d62;
- --blue:#1765c1;
- --gold:#f3c94f;
- --light:#f1f5fb;
- --white:#fff;
- --text:#192941;
- --muted:#66758a;
+:root {
+  --blue:#092d62;
+  --lightblue:#1765c1;
+  --gold:#ffd447;
+  --bg:#f0f4fb;
+  --text:#24334a;
 }
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--light);
- color:var(--text);
- line-height:1.6;
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
 }
-header{
- background:linear-gradient(120deg,#092d62,#1765c1);
- color:white;
- text-align:center;
- padding:35px 15px;
+header {
+  background:linear-gradient(120deg,#061f49,#1765c1);
+  color:white;
+  text-align:center;
+  padding:42px 15px;
 }
-header h1{font-size:clamp(23px,5vw,36px);margin:0}
-header h2{color:var(--gold);margin:12px 0;font-size:clamp(20px,4vw,30px)}
-header p{margin:8px 0}
-nav{
- background:var(--navy);
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:5px;
- padding:10px;
- position:sticky;
- top:0;
- z-index:20;
+header h1 {font-size:clamp(25px,5vw,42px);margin:0}
+header h2 {color:var(--gold);font-size:clamp(20px,4vw,32px)}
+header p {font-size:18px;margin:8px}
+nav {
+  background:var(--blue);
+  padding:12px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
-nav button{
- background:transparent;
- color:white;
- border:0;
- padding:11px 13px;
- border-radius:7px;
- cursor:pointer;
- font-size:14px;
+nav a {
+  color:white;
+  text-decoration:none;
+  padding:9px 12px;
+  border-radius:6px;
 }
-nav button:hover,nav button.active{background:var(--blue)}
-main{max-width:1150px;margin:auto;padding:18px}
-section{margin-bottom:22px}
-.card{
- background:white;
- border-radius:15px;
- padding:22px;
- margin-bottom:18px;
- box-shadow:0 3px 14px #0000000c;
+nav a:hover {background:var(--lightblue)}
+main {max-width:1150px;margin:auto;padding:18px}
+section {
+  background:white;
+  border-radius:16px;
+  padding:25px;
+  margin:20px 0;
+  box-shadow:0 3px 15px #0000000c;
 }
-h2{color:var(--navy);margin-top:0}
-h3{color:var(--navy)}
-.hero{
- background:linear-gradient(120deg,#fff,#eaf2ff);
- border-left:5px solid var(--gold);
+h2 {color:var(--blue)}
+h3 {color:#174b8b}
+.hero-card {
+  border-left:6px solid var(--gold);
+  background:#fff;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:15px;
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
 }
-.subject,.feature,.course{
- background:white;
- border:1px solid #e1e8f1;
- border-radius:12px;
- padding:17px;
+.card {
+  border:1px solid #e1e7f0;
+  border-radius:12px;
+  padding:17px;
+  background:white;
 }
-.subject{text-align:center}
-.subject .emoji{font-size:34px}
-.subject h3{font-size:17px;min-height:45px}
-input,select,textarea{
- width:100%;
- padding:13px;
- border:1px solid #ccd5e2;
- border-radius:9px;
- margin:7px 0 13px;
- font-size:15px;
- background:white;
+.card p {color:#596579}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd5e2;
+  border-radius:8px;
+  margin:7px 0 13px;
+  font-size:16px;
+  background:white;
 }
-textarea{min-height:120px;resize:vertical}
-label{font-weight:bold;display:block;margin-top:8px}
-button.primary,.primary{
- background:var(--blue);
- color:white;
- border:0;
- padding:12px 17px;
- border-radius:8px;
- cursor:pointer;
- font-size:15px;
+textarea {min-height:130px;resize:vertical}
+button,.btn {
+  background:var(--lightblue);
+  color:white;
+  border:0;
+  padding:11px 17px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:15px;
+  text-decoration:none;
+  display:inline-block;
+  margin:4px 2px;
 }
-button.secondary{
- background:#e9f1fc;
- color:var(--navy);
- border:0;
- padding:10px 14px;
- border-radius:8px;
- cursor:pointer;
+button:hover,.btn:hover {background:var(--blue)}
+.secondary {background:#52657d}
+.gold {background:#b9850b}
+.resource-link {
+  display:block;
+  padding:10px 0;
+  color:#1765c1;
+  text-decoration:none;
+  border-bottom:1px solid #eee;
 }
-button.danger{
- background:#b42318;
- color:white;
- border:0;
- padding:9px 13px;
- border-radius:7px;
- cursor:pointer;
+.resource-link:hover {text-decoration:underline}
+.tag {
+  display:inline-block;
+  background:#e8f1ff;
+  color:#174b8b;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:12px;
 }
-button:hover{filter:brightness(.93)}
-.small{font-size:13px;color:var(--muted)}
-.badge{
- display:inline-block;
- padding:4px 9px;
- background:#e9f1fc;
- color:#164b91;
- border-radius:20px;
- font-size:12px;
- margin:3px;
+.small {font-size:13px;color:#68758a}
+.hidden {display:none!important}
+#message {color:green;font-weight:bold}
+footer {
+  text-align:center;
+  background:var(--blue);
+  color:white;
+  padding:30px 15px;
+  margin-top:30px;
 }
-.hidden{display:none!important}
-.lesson{
- border-bottom:1px solid #e1e6ef;
- padding:14px 0;
-}
-.notice{
- background:#fff8df;
- border-left:4px solid #e6b52c;
- padding:12px;
- border-radius:7px;
-}
-.result{
- background:#e9f7ef;
- padding:13px;
- border-radius:8px;
- margin-top:12px;
-}
-footer{
- background:var(--navy);
- color:white;
- text-align:center;
- padding:28px 15px;
- margin-top:35px;
-}
-footer p{margin:5px}
-a{color:var(--blue)}
-#message{font-weight:bold;color:#167447}
-.quiz-option{
- display:block;
- padding:12px;
- border:1px solid #ddd;
- border-radius:8px;
- margin:8px 0;
- cursor:pointer;
-}
-.quiz-option input{width:auto;margin-right:8px}
-@media(max-width:600px){
- main{padding:12px}
- .card{padding:17px}
- nav{gap:2px}
- nav button{padding:9px;font-size:13px}
+footer a {color:var(--gold)}
+@media(max-width:600px) {
+  main {padding:10px}
+  section {padding:17px}
+  nav {gap:3px}
+  nav a {font-size:13px;padding:8px}
 }
 </style>
 </head>
@@ -181,710 +143,677 @@ a{color:var(--blue)}
 <body>
 
 <header>
-<h1>🎓 AHMED EDUCATION HUB</h1>
-<h2>EDUCATION WITHOUT LIMITS</h2>
-<p>Knowledge for Everyone, Everywhere.</p>
-<p>Learn • Research • Discover • Achieve</p>
-<p>University Education | Academic Research | Global Knowledge</p>
+  <h1>🎓 AHMED EDUCATION HUB</h1>
+  <h2>EDUCATION WITHOUT LIMITS</h2>
+  <p>Knowledge for Everyone, Everywhere.</p>
+  <p>Learn • Research • Discover • Achieve</p>
+  <p>University Education | Academic Research | Global Knowledge</p>
 </header>
 
 <nav>
-<button onclick="go('home')">Home</button>
-<button onclick="go('subjects')">Subjects</button>
-<button onclick="go('courses')">Courses</button>
-<button onclick="go('research')">Research Centre</button>
-<button onclick="go('library')">Digital Library</button>
-<button onclick="go('quiz')">Quizzes</button>
-<button onclick="go('contribute')">Contribute</button>
-<button onclick="go('community')">Discussions</button>
-<button onclick="go('myLibrary')">My Library</button>
-<button onclick="go('about')">About</button>
+  <a href="#home">Home</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#courses">Courses</a>
+  <a href="#research">Research Centre</a>
+  <a href="#library">Digital Library</a>
+  <a href="#quizzes">Quizzes</a>
+  <a href="#contribute">Contribute</a>
+  <a href="#discussion">Discussions</a>
+  <a href="#about">About</a>
 </nav>
 
 <main>
 
-<!-- HOME -->
-<section id="home" class="page">
-<div class="card hero">
-<h2>Welcome to Ahmed Education Hub!</h2>
-<p>
-An open academic learning platform for undergraduate students,
-postgraduate students, Master's students, PhD researchers,
-lecturers, professors and lifelong learners.
-</p>
+<section id="home" class="hero-card">
+  <h2>Welcome to Ahmed Education Hub!</h2>
+  <p>
+    An open academic learning platform for undergraduate students,
+    postgraduate students, Master's students, PhD researchers,
+    lecturers, professors and lifelong learners.
+  </p>
 
-<label>Your name</label>
-<input id="studentName" placeholder="Enter your name">
-<button class="primary" onclick="register()">Start Learning</button>
-<p id="welcomeMessage"></p>
+  <label for="visitorName">Your name</label>
+  <input id="visitorName" placeholder="Enter your name">
 
-<h3>Choose your academic level</h3>
-<select id="academicLevel">
-<option>Undergraduate (BSc, BA, HND)</option>
-<option>Postgraduate Diploma (PGD)</option>
-<option>Master's (MSc, MA, MBA)</option>
-<option>Doctoral (PhD)</option>
-<option>Postdoctoral Research</option>
-<option>Lecturer / Professor</option>
-<option>Independent Researcher</option>
-</select>
-<button class="primary" onclick="saveLevel()">Save Academic Level</button>
-<p id="levelMessage" class="small"></p>
-</div>
+  <label for="level">Choose your academic level</label>
+  <select id="level">
+    <option>Undergraduate</option>
+    <option>Postgraduate</option>
+    <option>Master's (MSc / MA)</option>
+    <option>PhD Researcher</option>
+    <option>Lecturer</option>
+    <option>Professor</option>
+    <option>Lifelong Learner</option>
+  </select>
 
-<div class="grid">
-<div class="feature">
-<h3>🎓 University Learning</h3>
-<p>Explore academic subjects and university-level knowledge.</p>
-<button class="secondary" onclick="go('subjects')">Explore Subjects</button>
-</div>
-<div class="feature">
-<h3>🔬 Research Centre</h3>
-<p>Explore research methods, academic writing and statistics.</p>
-<button class="secondary" onclick="go('research')">Explore Research</button>
-</div>
-<div class="feature">
-<h3>📚 Digital Library</h3>
-<p>Organise academic notes and learning resources.</p>
-<button class="secondary" onclick="go('library')">Open Library</button>
-</div>
-<div class="feature">
-<h3>📝 Knowledge Assessment</h3>
-<p>Test your understanding with practice questions.</p>
-<button class="secondary" onclick="go('quiz')">Take a Quiz</button>
-</div>
-</div>
-
-<div class="card">
-<h2>Our Academic Mission</h2>
-<p>
-To make quality education, research knowledge and academic
-resources more accessible to learners and educators worldwide.
-</p>
-</div>
+  <button onclick="startLearning()">Start Learning</button>
+  <p id="welcomeMessage"></p>
 </section>
 
-<!-- SUBJECTS -->
-<section id="subjects" class="page hidden">
-<div class="card">
-<h2>📚 Academic Subjects</h2>
-<p>Explore disciplines from undergraduate to advanced academic study.</p>
-<input id="subjectSearch" placeholder="Search academic subjects..." oninput="renderSubjects()">
-<select id="disciplineFilter" onchange="renderSubjects()">
-<option value="">All disciplines</option>
-<option>Sciences</option>
-<option>Engineering and Technology</option>
-<option>Medical and Health Sciences</option>
-<option>Social Sciences</option>
-<option>Arts and Humanities</option>
-<option>Business and Management</option>
-<option>Education</option>
-<option>Law</option>
-<option>Agriculture</option>
-</select>
-<div id="subjectGrid" class="grid"></div>
-</div>
-<div id="subjectDetails" class="card hidden"></div>
+<section id="subjects">
+  <h2>📚 University Subjects</h2>
+  <p>Explore academic disciplines across science, technology,
+  humanities, medicine, engineering and social sciences.</p>
+
+  <input id="subjectSearch"
+    placeholder="Search all subjects..."
+    oninput="filterSubjects()">
+
+  <div class="grid" id="subjectGrid"></div>
 </section>
 
-<!-- COURSES -->
-<section id="courses" class="page hidden">
-<div class="card">
-<h2>🎓 University Courses</h2>
-<p>Browse course areas and add your learning materials.</p>
-<input id="courseSearch" placeholder="Search courses..." oninput="renderCourses()">
-<div id="courseGrid" class="grid"></div>
-</div>
+<section id="courses">
+  <h2>🎓 Academic Courses</h2>
+  <p>Explore learning pathways at different university levels.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Undergraduate</h3>
+      <p>Foundational and advanced university learning.</p>
+      <span class="tag">Bachelor's degree</span>
+    </div>
+    <div class="card">
+      <h3>Postgraduate</h3>
+      <p>Advanced academic study and professional development.</p>
+      <span class="tag">Postgraduate</span>
+    </div>
+    <div class="card">
+      <h3>Master's Programmes</h3>
+      <p>Specialised study, research methods and advanced knowledge.</p>
+      <span class="tag">MSc / MA</span>
+    </div>
+    <div class="card">
+      <h3>PhD Research</h3>
+      <p>Research methodology, thesis development and scholarly work.</p>
+      <span class="tag">Doctoral level</span>
+    </div>
+    <div class="card">
+      <h3>Lecturer Resources</h3>
+      <p>Teaching materials, academic presentations and course planning.</p>
+      <span class="tag">Teaching</span>
+    </div>
+    <div class="card">
+      <h3>Professor Resources</h3>
+      <p>Advanced scholarship, research supervision and academic leadership.</p>
+      <span class="tag">Academic leadership</span>
+    </div>
+  </div>
 </section>
 
-<!-- RESEARCH -->
-<section id="research" class="page hidden">
-<div class="card">
-<h2>🔬 Academic Research Centre</h2>
-<p>
-Resources for Master's students, doctoral researchers,
-postdoctoral scholars and academic professionals.
-</p>
-<div class="grid">
-<div class="feature"><h3>Research Methodology</h3>
-<p>Research designs, sampling, data collection and ethical considerations.</p></div>
-<div class="feature"><h3>Academic Writing</h3>
-<p>Research proposals, literature reviews, dissertations and theses.</p></div>
-<div class="feature"><h3>Quantitative Research</h3>
-<p>Variables, descriptive statistics, hypothesis testing and interpretation.</p></div>
-<div class="feature"><h3>Qualitative Research</h3>
-<p>Interviews, thematic analysis, case studies and field research.</p></div>
-<div class="feature"><h3>Literature Review</h3>
-<p>Finding, evaluating and synthesising scholarly publications.</p></div>
-<div class="feature"><h3>Research Ethics</h3>
-<p>Consent, academic integrity, responsible research and citations.</p></div>
-</div>
-</div>
+<section id="research">
+  <h2>🔬 Research Centre</h2>
+  <p>Access established academic research platforms.</p>
 
-<div class="card">
-<h2>📊 Statistics Calculator</h2>
-<p>Enter numerical values separated by commas.</p>
-<label>Data values</label>
-<input id="dataValues" placeholder="Example: 10, 12, 15, 18, 20">
-<button class="primary" onclick="calculateStats()">Calculate Statistics</button>
-<div id="statsResult"></div>
-<p class="small">This basic calculator provides descriptive statistics, not a substitute for specialist statistical software.</p>
-</div>
+  <a class="resource-link" href="https://scholar.google.com/" target="_blank" rel="noopener">
+    Google Scholar – Academic literature and citations ↗
+  </a>
+  <a class="resource-link" href="https://www.doaj.org/" target="_blank" rel="noopener">
+    DOAJ – Directory of Open Access Journals ↗
+  </a>
+  <a class="resource-link" href="https://arxiv.org/" target="_blank" rel="noopener">
+    arXiv – Scientific research papers ↗
+  </a>
+  <a class="resource-link" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">
+    PubMed – Biomedical research ↗
+  </a>
+  <a class="resource-link" href="https://www.core.ac.uk/" target="_blank" rel="noopener">
+    CORE – Open access research papers ↗
+  </a>
+  <a class="resource-link" href="https://www.jstor.org/" target="_blank" rel="noopener">
+    JSTOR – Academic journals and books ↗
+  </a>
 
-<div class="card">
-<h2>✍️ Research Topic Planner</h2>
-<label>Research topic</label>
-<input id="researchTopic" placeholder="Enter your research topic">
-<label>Academic level</label>
-<select id="researchLevel">
-<option>Undergraduate</option>
-<option>PGD</option>
-<option>Master's</option>
-<option>PhD</option>
-<option>Postdoctoral</option>
-</select>
-<label>Research objectives or notes</label>
-<textarea id="researchNotes" placeholder="Write your research objectives, questions or ideas..."></textarea>
-<button class="primary" onclick="saveResearch()">Save Research Idea</button>
-<p id="researchMessage"></p>
-</div>
+  <h3>Research topics</h3>
+  <div class="grid">
+    <div class="card">Research Methodology</div>
+    <div class="card">Academic Writing</div>
+    <div class="card">Statistical Analysis</div>
+    <div class="card">Literature Review</div>
+    <div class="card">Research Ethics</div>
+    <div class="card">Thesis Development</div>
+  </div>
 </section>
 
-<!-- LIBRARY -->
-<section id="library" class="page hidden">
-<div class="card">
-<h2>📖 Digital Academic Library</h2>
-<p>Save your own academic notes, references and study materials.</p>
-<div class="notice">
-Only upload material you own or have permission to share.
-Respect copyright and academic publishing licences.
-</div>
-<label>Resource title</label>
-<input id="resourceTitle" placeholder="Book, article or lecture title">
-<label>Author</label>
-<input id="resourceAuthor" placeholder="Author name">
-<label>Academic subject</label>
-<input id="resourceSubject" placeholder="Subject or discipline">
-<label>Resource description</label>
-<textarea id="resourceDescription" placeholder="Describe this resource..."></textarea>
-<label>Resource link (optional)</label>
-<input id="resourceLink" type="url" placeholder="https://...">
-<button class="primary" onclick="saveResource()">Add to My Library</button>
-</div>
-<div class="card">
-<h2>My Academic Resources</h2>
-<div id="resourceList"></div>
-</div>
+<section id="library">
+  <h2>📖 Digital Library</h2>
+  <p>Find open textbooks, lecture notes and educational resources.</p>
+
+  <input id="librarySearch"
+    placeholder="Search library resources..."
+    oninput="filterLibrary()">
+
+  <div id="libraryGrid" class="grid"></div>
+
+  <h3>My Personal Library</h3>
+  <p class="small">Save useful resources on this device.</p>
+  <div id="savedLibrary"></div>
 </section>
 
-<!-- QUIZ -->
-<section id="quiz" class="page hidden">
-<div class="card">
-<h2>📝 Academic Practice Quiz</h2>
-<p>Choose a subject and test your knowledge.</p>
-<select id="quizSubject" onchange="loadQuiz()">
-<option value="Research Methods">Research Methods</option>
-<option value="Biology">Biology</option>
-<option value="Mathematics">Mathematics</option>
-<option value="Computer Science">Computer Science</option>
-<option value="Physics">Physics</option>
-</select>
-<div id="quizArea"></div>
-<button class="primary" onclick="loadQuiz()">New Quiz</button>
-</div>
+<section id="quizzes">
+  <h2>🧠 Interactive Quizzes</h2>
+  <p>Test your general academic knowledge.</p>
+
+  <div class="card">
+    <h3 id="question">Loading question...</h3>
+    <div id="answers"></div>
+    <p id="quizFeedback"></p>
+    <p id="score"></p>
+    <button onclick="nextQuestion()" id="nextButton" class="hidden">
+      Next Question
+    </button>
+    <button onclick="restartQuiz()" class="secondary">
+      Restart Quiz
+    </button>
+  </div>
 </section>
 
-<!-- CONTRIBUTE -->
-<section id="contribute" class="page hidden">
-<div class="card">
-<h2>📤 Contribute Academic Learning Materials</h2>
-<p>
-Students, lecturers and researchers can add their own notes
-and educational materials to this browser's local collection.
-</p>
-<label>Academic subject</label>
-<select id="conSubject"></select>
-<label>Academic level</label>
-<select id="conLevel">
-<option>Undergraduate</option>
-<option>PGD</option>
-<option>Master's</option>
-<option>PhD</option>
-<option>Postdoctoral</option>
-<option>Lecturer / Professor</option>
-</select>
-<label>Lesson or resource title</label>
-<input id="conTitle" placeholder="Enter title">
-<label>Lesson notes</label>
-<textarea id="conNotes" placeholder="Write your academic notes, explanations and examples..."></textarea>
-<label>Reference or source (optional)</label>
-<input id="conReference" placeholder="Book, author, journal or URL">
-<button class="primary" onclick="contribute()">Submit Material</button>
-<p id="conMessage"></p>
-</div>
-<div class="card">
-<h2>Recent Contributions</h2>
-<div id="contributionList"></div>
-</div>
+<section id="contribute">
+  <h2>📤 Contribute Learning Materials</h2>
+  <p>
+    Teachers, lecturers, professors and academic contributors
+    can prepare educational materials for the platform.
+  </p>
+
+  <label>Subject</label>
+  <select id="contributeSubject"></select>
+
+  <label>Academic level</label>
+  <select id="contributeLevel">
+    <option>Undergraduate</option>
+    <option>Postgraduate</option>
+    <option>Master's</option>
+    <option>PhD</option>
+    <option>Lecturer / Professor</option>
+  </select>
+
+  <label>Lesson title</label>
+  <input id="lessonTitle" placeholder="Enter lesson title">
+
+  <label>Lesson notes</label>
+  <textarea id="lessonNotes"
+    placeholder="Write explanations, examples and references..."></textarea>
+
+  <button onclick="saveLesson()">Save My Lesson</button>
+  <p id="message"></p>
+
+  <h3>My Contributed Lessons</h3>
+  <div id="myLessons"></div>
 </section>
 
-<!-- DISCUSSIONS -->
-<section id="community" class="page hidden">
-<div class="card">
-<h2>💬 Academic Discussion Board</h2>
-<p>Share academic questions and ideas on this device.</p>
-<div class="notice">
-This is a local demonstration discussion board. Posts are not
-published to other visitors. A shared community requires a secure
-online database and moderation.
-</div>
-<label>Your discussion topic</label>
-<input id="discussionTitle" placeholder="Discussion title">
-<label>Your message</label>
-<textarea id="discussionText" placeholder="Share an academic question or idea..."></textarea>
-<button class="primary" onclick="postDiscussion()">Publish Locally</button>
-</div>
-<div class="card">
-<h2>Discussion Posts</h2>
-<div id="discussionList"></div>
-</div>
+<section id="discussion">
+  <h2>💬 Academic Discussion</h2>
+  <p>Write down an academic question or discussion topic.</p>
+
+  <input id="discussionTitle" placeholder="Discussion topic">
+  <textarea id="discussionText"
+    placeholder="Write your academic discussion..."></textarea>
+
+  <button onclick="postDiscussion()">Publish on This Device</button>
+  <div id="discussionPosts"></div>
+  <p class="small">
+    These posts are saved locally. They are not shared with other visitors.
+  </p>
 </section>
 
-<!-- MY LIBRARY -->
-<section id="myLibrary" class="page hidden">
-<div class="card">
-<h2>⭐ My Learning Library</h2>
-<p>Your saved research ideas, resources and contributions.</p>
-<h3>Saved Research Ideas</h3>
-<div id="myResearch"></div>
-<h3>My Contributions</h3>
-<div id="myContributions"></div>
-<h3>My Resources</h3>
-<div id="myResources"></div>
-</div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="page hidden">
-<div class="card">
-<h2>About Ahmed Education Hub</h2>
-<h3>Education Without Limits</h3>
-<p>
-Ahmed Education Hub is an academic learning initiative dedicated
-to supporting higher education, independent learning, research
-and the sharing of knowledge.
-</p>
-<h3>Who We Serve</h3>
-<ul>
-<li>Undergraduate students</li>
-<li>Higher National Diploma students</li>
-<li>Postgraduate Diploma students</li>
-<li>Master's students</li>
-<li>Doctoral researchers</li>
-<li>Postdoctoral researchers</li>
-<li>Lecturers and professors</li>
-<li>Independent researchers</li>
-</ul>
-<h3>Our Vision</h3>
-<p>
-To build an accessible academic knowledge platform that connects
-learning, research and discovery across disciplines and countries.
-</p>
-<h3>Contact and Collaboration</h3>
-<p>Academic collaboration and resource contributions are welcome.</p>
-</div>
+<section id="about">
+  <h2>🌍 About Ahmed Education Hub</h2>
+  <p>
+    Ahmed Education Hub is an educational initiative dedicated
+    to making knowledge more accessible.
+  </p>
+  <p>
+    Our vision is to support university students, researchers,
+    lecturers, professors and independent learners around the world.
+  </p>
+  <h3>Our Mission</h3>
+  <p>Education Without Limits – Knowledge for Everyone, Everywhere.</p>
+  <h3>Our Values</h3>
+  <ul>
+    <li>Open access to education</li>
+    <li>Academic excellence</li>
+    <li>Research and innovation</li>
+    <li>Knowledge sharing</li>
+    <li>Inclusive lifelong learning</li>
+  </ul>
 </section>
 
 </main>
 
 <footer>
-<h2 style="color:#f3c94f">AHMED EDUCATION HUB</h2>
-<h3 style="color:white">EDUCATION WITHOUT LIMITS</h3>
-<p>Knowledge for Everyone, Everywhere.</p>
-<p>Learn • Research • Discover • Achieve</p>
-<p>© 2026 Ahmed Education Hub</p>
-<p class="small" style="color:#d8e5f7">
-An independent educational initiative.
-</p>
+  <h2 style="color:white">🎓 AHMED EDUCATION HUB</h2>
+  <p>EDUCATION WITHOUT LIMITS</p>
+  <p>Knowledge for Everyone, Everywhere.</p>
+  <p>Learn • Research • Discover • Achieve</p>
+  <p>© <span id="year"></span> Ahmed Education Hub</p>
 </footer>
 
 <script>
-const subjects=[
-["Biology","🧬","Sciences"],
-["Chemistry","⚗️","Sciences"],
-["Physics","⚛️","Sciences"],
-["Mathematics","➗","Sciences"],
-["Statistics","📊","Sciences"],
-["Computer Science","💻","Engineering and Technology"],
-["Information Technology","🖥️","Engineering and Technology"],
-["Artificial Intelligence","🤖","Engineering and Technology"],
-["Software Engineering","⌨️","Engineering and Technology"],
-["Civil Engineering","🏗️","Engineering and Technology"],
-["Mechanical Engineering","⚙️","Engineering and Technology"],
-["Electrical Engineering","🔌","Engineering and Technology"],
-["Medicine","🩺","Medical and Health Sciences"],
-["Nursing","🏥","Medical and Health Sciences"],
-["Public Health","🌍","Medical and Health Sciences"],
-["Pharmacy","💊","Medical and Health Sciences"],
-["Anatomy","🫀","Medical and Health Sciences"],
-["Microbiology","🔬","Medical and Health Sciences"],
-["Economics","📈","Social Sciences"],
-["Sociology","👥","Social Sciences"],
-["Political Science","🏛️","Social Sciences"],
-["Psychology","🧠","Social Sciences"],
-["Geography","🌍","Social Sciences"],
-["History","📜","Arts and Humanities"],
-["English","📖","Arts and Humanities"],
-["Linguistics","🔤","Arts and Humanities"],
-["Philosophy","💭","Arts and Humanities"],
-["Law","⚖️","Law"],
-["Accounting","🧾","Business and Management"],
-["Business Administration","💼","Business and Management"],
-["Finance","💰","Business and Management"],
-["Marketing","📣","Business and Management"],
-["Management","📋","Business and Management"],
-["Education","🎓","Education"],
-["Educational Psychology","📚","Education"],
-["Agricultural Science","🌾","Agriculture"],
-["Environmental Science","🌱","Sciences"],
-["Architecture","🏢","Engineering and Technology"],
-["Food Science","🥗","Sciences"],
-["Biochemistry","🧪","Sciences"]
+const subjects = [
+"Mathematics","Pure Mathematics","Applied Mathematics",
+"Statistics","Physics","Chemistry","Biology","Biochemistry",
+"Microbiology","Biotechnology","Computer Science",
+"Information Technology","Software Engineering",
+"Artificial Intelligence","Data Science","Cybersecurity",
+"Electrical Engineering","Mechanical Engineering",
+"Civil Engineering","Chemical Engineering",
+"Architecture and Building Technology",
+"Medicine","Nursing","Pharmacy","Public Health",
+"Anatomy","Physiology","Agriculture","Agricultural Economics",
+"Environmental Science","Geology","Geography",
+"Economics","Accounting","Finance","Business Administration",
+"Marketing","Management","Law","Political Science",
+"Sociology","Psychology","Education","History",
+"English Language","Linguistics","Philosophy",
+"International Relations","Mass Communication",
+"Public Administration","Development Studies",
+"Entrepreneurship","Research Methodology"
 ];
 
-const courses=[
-"Introduction to Biological Sciences",
-"General Chemistry",
-"Advanced Mathematics",
-"Applied Statistics",
-"Research Methods",
-"Research Design",
-"Academic Writing",
-"Computer Programming",
-"Artificial Intelligence Fundamentals",
-"Data Analysis",
-"Microbiology",
-"Human Anatomy",
-"Public Health Principles",
-"Economics",
-"Business Management",
-"Financial Accounting",
-"Educational Research",
-"Environmental Management",
-"Development Studies",
-"Engineering Principles",
-"Philosophy of Science",
-"Scientific Communication"
-];
-
-const questions={
-"Research Methods":[
-["What is a research hypothesis?",["A testable prediction","A bibliography","A conclusion","A table"],0],
-["Which method involves collecting numerical data?",["Qualitative","Quantitative","Historical only","Narrative only"],1],
-["What is a literature review?",["A summary and evaluation of existing research","A list of exam scores","A laboratory instrument","A research budget"],0]
-],
-"Biology":[
-["Which organelle produces most cellular ATP?",["Nucleus","Mitochondrion","Ribosome","Golgi apparatus"],1],
-["What is the basic unit of life?",["Tissue","Organ","Cell","Organ system"],2],
-["Which molecule stores hereditary information?",["DNA","Glucose","Water","Lipid"],0]
-],
-"Mathematics":[
-["What is the derivative of x²?",["x","2x","x²","2"],1],
-["What is the square root of 144?",["10","11","12","14"],2],
-["What is the mean of 2, 4 and 6?",["3","4","5","6"],1]
-],
-"Computer Science":[
-["What does CPU stand for?",["Central Processing Unit","Computer Power Utility","Central Program User","Core Processing Upload"],0],
-["Which is a programming language?",["HTML only","Python","JPEG","HTTP"],1],
-["What does RAM mean?",["Random Access Memory","Read All Memory","Rapid Application Method","Remote Access Module"],0]
-],
-"Physics":[
-["What is the SI unit of force?",["Joule","Watt","Newton","Pascal"],2],
-["What is the approximate speed of light in vacuum?",["300,000 km/s","30 km/s","3,000 km/s","30 million km/s"],0],
-["Which quantity is measured in amperes?",["Voltage","Current","Resistance","Power"],1]
-]
-};
-
-function getData(key){
- try{return JSON.parse(localStorage.getItem("aeh_"+key)||"[]")}
- catch(e){return []}
+const resources = [
+{
+ title:"OpenStax Open Textbooks",
+ category:"Textbooks",
+ description:"Free textbooks in mathematics, science and other subjects.",
+ url:"https://openstax.org/"
+},
+{
+ title:"MIT OpenCourseWare",
+ category:"University Courses",
+ description:"University course materials, lecture notes and study resources.",
+ url:"https://ocw.mit.edu/"
+},
+{
+ title:"Open Textbook Library",
+ category:"Textbooks",
+ description:"A collection of openly licensed academic textbooks.",
+ url:"https://open.umn.edu/opentextbooks"
+},
+{
+ title:"OER Commons",
+ category:"Learning Materials",
+ description:"Open educational resources and teaching materials.",
+ url:"https://oercommons.org/"
+},
+{
+ title:"Khan Academy",
+ category:"Lessons",
+ description:"Free lessons in mathematics, science and other subjects.",
+ url:"https://www.khanacademy.org/"
+},
+{
+ title:"LibreTexts",
+ category:"Textbooks",
+ description:"Open academic textbooks and learning materials.",
+ url:"https://libretexts.org/"
+},
+{
+ title:"Directory of Open Access Journals",
+ category:"Research",
+ description:"Discover open access academic journals.",
+ url:"https://www.doaj.org/"
+},
+{
+ title:"arXiv",
+ category:"Research",
+ description:"Research papers in mathematics, physics, computer science and more.",
+ url:"https://arxiv.org/"
+},
+{
+ title:"PubMed Central",
+ category:"Research",
+ description:"Free full-text biomedical and life sciences literature.",
+ url:"https://pmc.ncbi.nlm.nih.gov/"
+},
+{
+ title:"World Bank Open Knowledge Repository",
+ category:"Research",
+ description:"Open research publications and development knowledge.",
+ url:"https://openknowledge.worldbank.org/"
+},
+{
+ title:"National Academies Press",
+ category:"Research",
+ description:"Scientific and academic publications, including free books.",
+ url:"https://nap.nationalacademies.org/"
+},
+{
+ title:"Project Gutenberg",
+ category:"Books",
+ description:"Free public-domain books and literature.",
+ url:"https://www.gutenberg.org/"
 }
-function setData(key,value){
- try{
- localStorage.setItem("aeh_"+key,JSON.stringify(value));
- return true;
- }catch(e){
- alert("Browser storage is full. Remove some saved items and try again.");
- return false;
+];
+
+function getStored(key, fallback=[]) {
+ try {
+   return JSON.parse(localStorage.getItem(key)) || fallback;
+ } catch(e) {
+   return fallback;
  }
 }
-function go(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
- const page=document.getElementById(id);
- if(page)page.classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
- if(id==="subjects")renderSubjects();
- if(id==="courses")renderCourses();
- if(id==="library")renderResources();
- if(id==="contribute")renderContributions();
- if(id==="community")renderDiscussions();
- if(id==="myLibrary")renderMyLibrary();
- if(id==="quiz")loadQuiz();
+
+function store(key,value) {
+ try {
+   localStorage.setItem(key,JSON.stringify(value));
+   return true;
+ } catch(e) {
+   alert("Storage is unavailable or full on this device.");
+   return false;
+ }
 }
-function register(){
- const name=document.getElementById("studentName").value.trim();
- if(!name){alert("Please enter your name.");return}
- localStorage.setItem("aeh_name",name);
- document.getElementById("welcomeMessage").textContent="Welcome, "+name+"! Your learning journey starts here.";
+
+function startLearning() {
+ const name=document.getElementById("visitorName").value.trim();
+ const level=document.getElementById("level").value;
+ if(!name) {
+   alert("Please enter your name.");
+   return;
+ }
+ document.getElementById("welcomeMessage").textContent=
+   "Welcome, "+name+"! Your selected level is "+level+". Happy learning!";
+ localStorage.setItem("ahmedVisitor",name);
+ localStorage.setItem("ahmedLevel",level);
 }
-function saveLevel(){
- const level=document.getElementById("academicLevel").value;
- localStorage.setItem("aeh_level",level);
- document.getElementById("levelMessage").textContent="Academic level saved: "+level;
-}
-function renderSubjects(){
- const q=document.getElementById("subjectSearch").value.toLowerCase();
- const filter=document.getElementById("disciplineFilter").value;
+
+function renderSubjects(list=subjects) {
  const grid=document.getElementById("subjectGrid");
  grid.innerHTML="";
- subjects.filter(s=>(s[0].toLowerCase().includes(q)||s[2].toLowerCase().includes(q))&&(!filter||s[2]===filter))
- .forEach(s=>{
- const div=document.createElement("div");
- div.className="subject";
- const emoji=document.createElement("div");
- emoji.className="emoji";emoji.textContent=s[1];
- const title=document.createElement("h3");title.textContent=s[0];
- const category=document.createElement("p");category.textContent=s[2];category.className="small";
- const btn=document.createElement("button");btn.className="primary";btn.textContent="Open Subject";
- btn.onclick=()=>openSubject(s[0]);
- div.append(emoji,title,category,btn);grid.appendChild(div);
+ list.forEach(subject=>{
+   const card=document.createElement("div");
+   card.className="card";
+   const heading=document.createElement("h3");
+   heading.textContent=subject;
+   const desc=document.createElement("p");
+   desc.textContent="Explore "+subject+" learning and research.";
+   const button=document.createElement("button");
+   button.textContent="Explore Resources";
+   button.onclick=()=>{
+     document.getElementById("librarySearch").value=subject;
+     filterLibrary();
+     document.getElementById("library").scrollIntoView();
+   };
+   card.append(heading,desc,button);
+   grid.appendChild(card);
  });
- if(!grid.children.length)grid.textContent="No matching subjects found.";
 }
-function openSubject(name){
- const area=document.getElementById("subjectDetails");
- area.classList.remove("hidden");
+
+function filterSubjects() {
+ const q=document.getElementById("subjectSearch").value.toLowerCase();
+ renderSubjects(subjects.filter(s=>s.toLowerCase().includes(q)));
+}
+
+function renderLibrary(list=resources) {
+ const grid=document.getElementById("libraryGrid");
+ grid.innerHTML="";
+ list.forEach((resource)=>{
+   const card=document.createElement("div");
+   card.className="card";
+   const title=document.createElement("h3");
+   title.textContent=resource.title;
+   const tag=document.createElement("span");
+   tag.className="tag";
+   tag.textContent=resource.category;
+   const desc=document.createElement("p");
+   desc.textContent=resource.description;
+   const link=document.createElement("a");
+   link.className="resource-link";
+   link.href=resource.url;
+   link.target="_blank";
+   link.rel="noopener";
+   link.textContent="Visit Resource ↗";
+   const save=document.createElement("button");
+   save.textContent="☆ Save to My Library";
+   save.onclick=()=>saveResource(resource);
+   card.append(title,tag,desc,link,save);
+   grid.appendChild(card);
+ });
+}
+
+function filterLibrary() {
+ const q=document.getElementById("librarySearch").value.toLowerCase();
+ renderLibrary(resources.filter(r=>
+   (r.title+" "+r.category+" "+r.description).toLowerCase().includes(q)
+ ));
+}
+
+function saveResource(resource) {
+ const saved=getStored("ahmedSaved");
+ if(!saved.some(r=>r.url===resource.url)) {
+   saved.push(resource);
+   store("ahmedSaved",saved);
+   renderSaved();
+   alert("Resource saved to your personal library.");
+ } else {
+   alert("This resource is already saved.");
+ }
+}
+
+function renderSaved() {
+ const area=document.getElementById("savedLibrary");
  area.innerHTML="";
- const title=document.createElement("h2");title.textContent=name;
- const p=document.createElement("p");
- p.textContent="Explore "+name+" through academic notes, course materials and research resources.";
- const saved=getData("contributions").filter(x=>x.subject===name);
- area.append(title,p);
- const heading=document.createElement("h3");heading.textContent="Available contributed materials";
- area.appendChild(heading);
- if(!saved.length){
- const note=document.createElement("p");note.textContent="No contributed materials yet. You can add original notes using the Contribute section.";area.appendChild(note);
- }else saved.forEach(item=>{
- const d=document.createElement("div");d.className="lesson";
- const h=document.createElement("h3");h.textContent=item.title;
- const desc=document.createElement("p");desc.textContent=item.notes;
- d.append(h,desc);
- if(item.reference){
- const ref=document.createElement("p");ref.className="small";ref.textContent="Reference: "+item.reference;d.appendChild(ref);
- }
- area.appendChild(d);
+ getStored("ahmedSaved").forEach((r,index)=>{
+   const div=document.createElement("div");
+   div.className="card";
+   const name=document.createElement("h3");
+   name.textContent=r.title;
+   const link=document.createElement("a");
+   link.href=r.url;
+   link.target="_blank";
+   link.rel="noopener";
+   link.textContent="Open Resource";
+   const remove=document.createElement("button");
+   remove.className="secondary";
+   remove.textContent="Remove";
+   remove.onclick=()=>{
+     const saved=getStored("ahmedSaved");
+     saved.splice(index,1);
+     store("ahmedSaved",saved);
+     renderSaved();
+   };
+   div.append(name,link,remove);
+   area.appendChild(div);
  });
- area.scrollIntoView({behavior:"smooth"});
+ if(!area.children.length) area.textContent="No saved resources yet.";
 }
-function renderCourses(){
- const q=document.getElementById("courseSearch").value.toLowerCase();
- const grid=document.getElementById("courseGrid");grid.innerHTML="";
- courses.filter(c=>c.toLowerCase().includes(q)).forEach(c=>{
- const d=document.createElement("div");d.className="course";
- const h=document.createElement("h3");h.textContent=c;
- const p=document.createElement("p");p.textContent="Academic course area";
- const b=document.createElement("button");b.className="secondary";b.textContent="Explore subject";
- b.onclick=()=>go("subjects");
- d.append(h,p,b);grid.appendChild(d);
- });
-}
-function calculateStats(){
- const raw=document.getElementById("dataValues").value;
- const values=raw.split(",").map(x=>Number(x.trim()));
- if(!raw.trim()||values.some(x=>!Number.isFinite(x))){
- alert("Enter valid numbers separated by commas.");return;
+
+function saveLesson() {
+ const subject=document.getElementById("contributeSubject").value;
+ const level=document.getElementById("contributeLevel").value;
+ const title=document.getElementById("lessonTitle").value.trim();
+ const notes=document.getElementById("lessonNotes").value.trim();
+ if(!title||!notes) {
+   alert("Please enter a lesson title and lesson notes.");
+   return;
  }
- values.sort((a,b)=>a-b);
- const n=values.length;
- const mean=values.reduce((a,b)=>a+b,0)/n;
- const median=n%2?values[(n-1)/2]:(values[n/2-1]+values[n/2])/2;
- const variance=values.reduce((a,b)=>a+(b-mean)**2,0)/n;
- document.getElementById("statsResult").innerHTML=
- '<div class="result"><strong>Results</strong><p>Count: '+n+
- '</p><p>Mean: '+mean.toFixed(3)+'</p><p>Median: '+median+
- '</p><p>Minimum: '+values[0]+'</p><p>Maximum: '+values[n-1]+
- '</p><p>Population standard deviation: '+Math.sqrt(variance).toFixed(3)+'</p></div>';
-}
-function saveResearch(){
- const topic=document.getElementById("researchTopic").value.trim();
- const notes=document.getElementById("researchNotes").value.trim();
- const level=document.getElementById("researchLevel").value;
- if(!topic||!notes){alert("Enter a research topic and notes.");return}
- const items=getData("research");
- items.push({topic,notes,level,date:new Date().toLocaleDateString()});
- if(setData("research",items)){
- document.getElementById("researchMessage").textContent="Research idea saved in My Library.";
- document.getElementById("researchTopic").value="";
- document.getElementById("researchNotes").value="";
+ const lessons=getStored("ahmedLessons");
+ lessons.push({
+   subject,level,title,notes,date:new Date().toLocaleDateString()
+ });
+ if(store("ahmedLessons",lessons)) {
+   document.getElementById("message").textContent=
+     "Your lesson has been saved on this device.";
+   document.getElementById("lessonTitle").value="";
+   document.getElementById("lessonNotes").value="";
+   renderLessons();
  }
 }
-function saveResource(){
- const title=document.getElementById("resourceTitle").value.trim();
- const author=document.getElementById("resourceAuthor").value.trim();
- const subject=document.getElementById("resourceSubject").value.trim();
- const description=document.getElementById("resourceDescription").value.trim();
- const link=document.getElementById("resourceLink").value.trim();
- if(!title||!description){alert("Enter a title and description.");return}
- if(link&&!/^https?:\/\//i.test(link)){alert("Enter a valid http or https link.");return}
- const items=getData("resources");
- items.push({title,author,subject,description,link});
- if(setData("resources",items)){
- ["resourceTitle","resourceAuthor","resourceSubject","resourceDescription","resourceLink"].forEach(id=>document.getElementById(id).value="");
- renderResources();
+
+function renderLessons() {
+ const area=document.getElementById("myLessons");
+ area.innerHTML="";
+ getStored("ahmedLessons").forEach((lesson,index)=>{
+   const div=document.createElement("div");
+   div.className="card";
+   const heading=document.createElement("h3");
+   heading.textContent=lesson.title;
+   const info=document.createElement("p");
+   info.textContent=lesson.subject+" | "+lesson.level+" | "+lesson.date;
+   const notes=document.createElement("p");
+   notes.textContent=lesson.notes;
+   const remove=document.createElement("button");
+   remove.className="secondary";
+   remove.textContent="Delete";
+   remove.onclick=()=>{
+     const lessons=getStored("ahmedLessons");
+     lessons.splice(index,1);
+     store("ahmedLessons",lessons);
+     renderLessons();
+   };
+   div.append(heading,info,notes,remove);
+   area.appendChild(div);
+ });
+ if(!area.children.length) area.textContent="No lessons saved yet.";
+}
+
+const questions=[
+ {
+  q:"Which branch of mathematics studies data?",
+  a:["Statistics","Literature","History","Geography"],
+  correct:0
+ },
+ {
+  q:"What is the chemical formula of water?",
+  a:["CO2","H2O","O2","NaCl"],
+  correct:1
+ },
+ {
+  q:"Which organelle is known as the powerhouse of the cell?",
+  a:["Nucleus","Ribosome","Mitochondrion","Golgi apparatus"],
+  correct:2
+ },
+ {
+  q:"What does CPU stand for?",
+  a:["Central Processing Unit","Computer Personal Utility","Central Program User","Control Power Unit"],
+  correct:0
+ },
+ {
+  q:"What is the study of the Earth's physical structure called?",
+  a:["Economics","Geology","Psychology","Linguistics"],
+  correct:1
  }
+];
+
+let questionIndex=0;
+let points=0;
+let answered=false;
+
+function showQuestion() {
+ answered=false;
+ const q=questions[questionIndex];
+ document.getElementById("question").textContent=
+   (questionIndex+1)+". "+q.q;
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ q.a.forEach((answer,index)=>{
+   const button=document.createElement("button");
+   button.style.display="block";
+   button.style.width="100%";
+   button.textContent=answer;
+   button.onclick=()=>checkAnswer(index);
+   area.appendChild(button);
+ });
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextButton").classList.add("hidden");
+ document.getElementById("score").textContent=
+   "Score: "+points+" / "+questions.length;
 }
-function renderResources(){
- const area=document.getElementById("resourceList");area.innerHTML="";
- const items=getData("resources");
- if(!items.length){area.textContent="Your library is empty. Add your first resource above.";return}
- items.forEach((item,i)=>{
- const d=document.createElement("div");d.className="lesson";
- const h=document.createElement("h3");h.textContent=item.title;
- const p=document.createElement("p");p.textContent=item.description;
- const meta=document.createElement("p");meta.className="small";meta.textContent=(item.author||"Unknown author")+" • "+(item.subject||"Unspecified subject");
- d.append(h,p,meta);
- if(item.link){
- const a=document.createElement("a");a.href=item.link;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open resource";d.appendChild(a);
+
+function checkAnswer(index) {
+ if(answered)return;
+ answered=true;
+ const q=questions[questionIndex];
+ if(index===q.correct) {
+   points++;
+   document.getElementById("quizFeedback").textContent="Correct! Well done.";
+ } else {
+   document.getElementById("quizFeedback").textContent=
+     "Not quite. Correct answer: "+q.a[q.correct];
  }
- const b=document.createElement("button");b.className="danger";b.textContent="Delete";b.onclick=()=>{removeItem("resources",i,renderResources)};
- d.appendChild(b);area.appendChild(d);
- });
+ document.getElementById("score").textContent=
+   "Score: "+points+" / "+questions.length;
+ document.getElementById("nextButton").classList.remove("hidden");
 }
-function loadQuiz(){
- const subject=document.getElementById("quizSubject").value;
- const list=questions[subject];
- const area=document.getElementById("quizArea");area.innerHTML="";
- list.forEach((q,i)=>{
- const box=document.createElement("div");box.className="lesson";
- const h=document.createElement("h3");h.textContent=(i+1)+". "+q[0];box.appendChild(h);
- q[1].forEach((option,j)=>{
- const label=document.createElement("label");label.className="quiz-option";
- const radio=document.createElement("input");radio.type="radio";radio.name="q"+i;radio.value=j;
- label.append(radio,document.createTextNode(option));box.appendChild(label);
- });
- area.appendChild(box);
- });
- const btn=document.createElement("button");btn.className="primary";btn.textContent="Submit Answers";
- btn.onclick=()=>gradeQuiz(list);
- area.appendChild(btn);
-}
-function gradeQuiz(list){
- let score=0;
- list.forEach((q,i)=>{
- const selected=document.querySelector('input[name="q'+i+'"]:checked');
- if(selected&&Number(selected.value)===q[2])score++;
- });
- const result=document.createElement("div");result.className="result";
- result.textContent="Your score: "+score+" out of "+list.length;
- document.getElementById("quizArea").appendChild(result);
-}
-function contribute(){
- const subject=document.getElementById("conSubject").value;
- const level=document.getElementById("conLevel").value;
- const title=document.getElementById("conTitle").value.trim();
- const notes=document.getElementById("conNotes").value.trim();
- const reference=document.getElementById("conReference").value.trim();
- if(!title||!notes){alert("Enter a title and lesson notes.");return}
- const items=getData("contributions");
- items.push({subject,level,title,notes,reference});
- if(setData("contributions",items)){
- document.getElementById("conMessage").textContent="Your material has been saved on this device.";
- ["conTitle","conNotes","conReference"].forEach(id=>document.getElementById(id).value="");
- renderContributions();
+
+function nextQuestion() {
+ if(!answered)return;
+ questionIndex++;
+ if(questionIndex>=questions.length) {
+   document.getElementById("question").textContent=
+     "Quiz completed! Your score is "+points+" / "+questions.length;
+   document.getElementById("answers").innerHTML="";
+   document.getElementById("quizFeedback").textContent=
+     "Thank you for learning with Ahmed Education Hub.";
+   document.getElementById("nextButton").classList.add("hidden");
+   return;
  }
+ showQuestion();
 }
-function renderContributions(){
- const area=document.getElementById("contributionList");area.innerHTML="";
- const items=getData("contributions");
- if(!items.length){area.textContent="No contributions yet.";return}
- items.slice().reverse().forEach(item=>{
- const d=document.createElement("div");d.className="lesson";
- const h=document.createElement("h3");h.textContent=item.title;
- const p=document.createElement("p");p.textContent=item.subject+" • "+item.level;
- const note=document.createElement("p");note.textContent=item.notes;
- d.append(h,p,note);area.appendChild(d);
- });
+
+function restartQuiz() {
+ questionIndex=0;
+ points=0;
+ showQuestion();
 }
-function postDiscussion(){
+
+function postDiscussion() {
  const title=document.getElementById("discussionTitle").value.trim();
- const message=document.getElementById("discussionText").value.trim();
- if(!title||!message){alert("Enter a title and message.");return}
- const posts=getData("discussions");
- posts.push({title,message,date:new Date().toLocaleString()});
- if(setData("discussions",posts)){
- document.getElementById("discussionTitle").value="";
- document.getElementById("discussionText").value="";
+ const content=document.getElementById("discussionText").value.trim();
+ if(!title||!content) {
+   alert("Enter a topic and discussion.");
+   return;
+ }
+ const posts=getStored("ahmedDiscussions");
+ posts.unshift({title,content,date:new Date().toLocaleString()});
+ if(store("ahmedDiscussions",posts)) {
+   document.getElementById("discussionTitle").value="";
+   document.getElementById("discussionText").value="";
+   renderDiscussions();
+ }
+}
+
+function renderDiscussions() {
+ const area=document.getElementById("discussionPosts");
+ area.innerHTML="";
+ getStored("ahmedDiscussions").forEach(post=>{
+   const div=document.createElement("div");
+   div.className="card";
+   const heading=document.createElement("h3");
+   heading.textContent=post.title;
+   const content=document.createElement("p");
+   content.textContent=post.content;
+   const date=document.createElement("small");
+   date.textContent=post.date;
+   div.append(heading,content,date);
+   area.appendChild(div);
+ });
+}
+
+function initialize() {
+ document.getElementById("year").textContent=new Date().getFullYear();
+
+ const select=document.getElementById("contributeSubject");
+ subjects.forEach(subject=>{
+   const option=document.createElement("option");
+   option.value=subject;
+   option.textContent=subject;
+   select.appendChild(option);
+ });
+
+ const visitor=localStorage.getItem("ahmedVisitor");
+ const level=localStorage.getItem("ahmedLevel");
+ if(visitor) document.getElementById("visitorName").value=visitor;
+ if(level) document.getElementById("level").value=level;
+
+ renderSubjects();
+ renderLibrary();
+ renderSaved();
+ renderLessons();
  renderDiscussions();
- }
+ showQuestion();
 }
-function renderDiscussions(){
- const area=document.getElementById("discussionList");area.innerHTML="";
- const posts=getData("discussions");
- if(!posts.length){area.textContent="No discussions yet.";return}
- posts.slice().reverse().forEach(item=>{
- const d=document.createElement("div");d.className="lesson";
- const h=document.createElement("h3");h.textContent=item.title;
- const p=document.createElement("p");p.textContent=item.message;
- const small=document.createElement("p");small.className="small";small.textContent=item.date;
- d.append(h,p,small);area.appendChild(d);
- });
-}
-function removeItem(key,index,callback){
- const items=getData(key);items.splice(index,1);
- if(setData(key,items))callback();
-}
-function renderMyLibrary(){
- const research=document.getElementById("myResearch");research.innerHTML="";
- getData("research").forEach(x=>{
- const d=document.createElement("div");d.className="lesson";
- const h=document.createElement("h3");h.textContent=x.topic;
- const p=document.createElement("p");p.textContent=x.level+" • "+x.date;
- const n=document.createElement("p");n.textContent=x.notes;
- d.append(h,p,n);research.appendChild(d);
- });
- if(!research.children.length)research.textContent="No saved research ideas.";
- const contrib=document.getElementById("myContributions");contrib.innerHTML="";
- getData("contributions").forEach(x=>{
- const d=document.createElement("div");d.className="lesson";
- const h=document.createElement("h3");h.textContent=x.title;
- const p=document.createElement("p");p.textContent=x.subject+" • "+x.level;
- d.append(h,p);contrib.appendChild(d);
- });
- if(!contrib.children.length)contrib.textContent="No contributions saved.";
- const resources=document.getElementById("myResources");resources.innerHTML="";
- getData("resources").forEach(x=>{
- const d=document.createElement("div");d.className="lesson";
- const h=document.createElement("h3");h.textContent=x.title;
- const p=document.createElement("p");p.textContent=x.subject;
- d.append(h,p);resources.appendChild(d);
- });
- if(!resources.children.length)resources.textContent="No resources saved.";
-}
-function initialise(){
- const name=localStorage.getItem("aeh_name");
- if(name){
- document.getElementById("studentName").value=name;
- document.getElementById("welcomeMessage").textContent="Welcome back, "+name+"!";
- }
- const level=localStorage.getItem("aeh_level");
- if(level)document.getElementById("academicLevel").value=level;
- const select=document.getElementById("conSubject");
- subjects.forEach(s=>{
- const option=document.createElement("option");
- option.value=s[0];option.textContent=s[0];select.appendChild(option);
- });
-}
-initialise();
+
+initialize();
 </script>
+
 </body>
 </html>
