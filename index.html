@@ -1,10 +1,10 @@
-HTML
 
- 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092d62">
 <title>Ahmed Education Hub</title>
 
 <style>
@@ -14,16 +14,36 @@ body{
  font-family:Arial,sans-serif;
  background:#f1f5fb;
  color:#17233c;
+ line-height:1.6;
 }
 header{
- background:linear-gradient(120deg,#092d62,#1765c1);
+ background:linear-gradient(120deg,#061f49,#1765c1);
  color:white;
- padding:28px 18px;
  text-align:center;
+ padding:30px 15px;
 }
-header h1{margin:0;font-size:25px}
-header p{margin-bottom:0}
-main{max-width:900px;margin:auto;padding:18px}
+header h1{margin:0;font-size:27px}
+header h2{color:#ffdc50;margin:8px 0}
+header p{margin:5px}
+nav{
+ background:#082b59;
+ padding:12px 5px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:7px 10px;
+ font-size:13px;
+}
+nav a:hover{background:#1765c1;border-radius:6px}
+main{max-width:1150px;margin:auto;padding:17px}
 .card{
  background:white;
  padding:20px;
@@ -31,59 +51,87 @@ main{max-width:900px;margin:auto;padding:18px}
  margin-bottom:20px;
  box-shadow:0 3px 12px #00000010;
 }
-h2{color:#123c78}
-input,textarea,select{
+h2{color:#123c78;margin-top:0}
+input,select,textarea{
  width:100%;
  padding:13px;
- margin:8px 0;
+ margin:7px 0;
  border:1px solid #ccd5e2;
  border-radius:8px;
- font-size:16px;
+ font-size:15px;
+ background:white;
 }
 button{
  background:#1765c1;
  color:white;
  border:0;
- padding:12px 17px;
+ padding:11px 16px;
  border-radius:8px;
- font-size:15px;
  cursor:pointer;
  margin:5px 2px;
+ font-size:14px;
 }
-button:hover{background:#0c4388}
+button:hover{background:#0b4388}
+button:disabled{opacity:.55;cursor:not-allowed}
 .subjects{
  display:grid;
- grid-template-columns:repeat(2,1fr);
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:12px;
 }
 .subject{
  background:white;
- padding:18px 8px;
- text-align:center;
+ border:1px solid #dce5f2;
  border-radius:12px;
- border:1px solid #e1e6ef;
-}
-.subject span{font-size:30px}
-.subject h3{font-size:16px}
-#lessonImage,#previewImage{
- width:100%;
- max-height:350px;
- object-fit:contain;
- border-radius:10px;
- margin-top:12px;
-}
-.lesson-item{
- border-bottom:1px solid #ddd;
- padding:12px 0;
-}
-footer{
+ padding:15px 9px;
  text-align:center;
- padding:25px;
- color:#667;
+ min-width:0;
 }
-.hidden{display:none}
-@media(min-width:600px){
- .subjects{grid-template-columns:repeat(3,1fr)}
+.subject:hover{border-color:#1765c1}
+.subject .emoji{font-size:30px}
+.subject h3{font-size:14px;min-height:38px}
+.subject small{color:#667}
+.subject button{width:100%;font-size:12px}
+.lesson{
+ border-bottom:1px solid #e1e6ef;
+ padding:16px 0;
+}
+.lesson h3{color:#1765c1;margin-bottom:5px}
+.lesson p{white-space:pre-line}
+.tag{
+ display:inline-block;
+ background:#e9f1ff;
+ color:#1765c1;
+ padding:4px 9px;
+ border-radius:20px;
+ font-size:12px;
+}
+.grid-two{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:15px;
+}
+.hidden{display:none!important}
+.message{font-weight:bold;color:#1765c1}
+.danger{background:#bd3434}
+.danger:hover{background:#8c2020}
+footer{
+ background:#082b59;
+ color:white;
+ text-align:center;
+ padding:25px 12px;
+ margin-top:25px;
+}
+footer h3{margin:0}
+.muted{color:#667085;font-size:13px}
+#answers button{
+ display:block;
+ width:100%;
+ text-align:left;
+ margin:9px 0;
+}
+@media(min-width:650px){
+ .subjects{grid-template-columns:repeat(4,1fr)}
+ .grid-two{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -92,274 +140,1001 @@ footer{
 
 <header>
 <h1>🎓 AHMED EDUCATION HUB</h1>
-<p>Learn Today, Lead Tomorrow!</p>
-<p>Quality Education for Nigerian Students</p>
+<h2>EDUCATION WITHOUT LIMITS</h2>
+<p>Knowledge for Everyone, Everywhere.</p>
+<p>Learn • Research • Discover • Achieve</p>
 </header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#subjects">Subjects</a>
+<a href="#library">Lessons</a>
+<a href="#quiz">Quizzes</a>
+<a href="#upload">Contribute</a>
+<a href="#saved">My Library</a>
+<a href="#about">About</a>
+</nav>
 
 <main>
 
-<section class="card">
-<h2>Welcome, Students!</h2>
-<p>Learn, practise and improve your knowledge every day.</p>
+<!-- HOME -->
+<section class="card" id="home">
+<h2>Welcome to Ahmed Education Hub!</h2>
+<p>
+An open learning platform for beginners, students,
+undergraduates, Master's students, PhD researchers,
+lecturers, professors and lifelong learners.
+</p>
 
-<input id="studentName" placeholder="Enter your first name">
-<button onclick="registerStudent()">Enter Learning Hub</button>
-<p id="studentMessage"></p>
+<label for="learnerName">Your name</label>
+<input id="learnerName" placeholder="Enter your name">
+<button onclick="welcomeLearner()">Start Learning</button>
+<p id="welcomeMessage" class="message" aria-live="polite"></p>
 
-<input id="search" placeholder="🔍 Search for a subject..."
-oninput="filterSubjects()">
-</section>
-
-<section>
-<h2>📚 Explore Subjects</h2>
-
-<div class="subjects" id="subjects">
-
-<div class="subject"><span>📖</span><h3>English</h3>
-<button onclick="showLesson('English')">Open lessons</button></div>
-
-<div class="subject"><span>➗</span><h3>Mathematics</h3>
-<button onclick="showLesson('Mathematics')">Open lessons</button></div>
-
-<div class="subject"><span>🧬</span><h3>Biology</h3>
-<button onclick="showLesson('Biology')">Open lessons</button></div>
-
-<div class="subject"><span>⚗️</span><h3>Chemistry</h3>
-<button onclick="showLesson('Chemistry')">Open lessons</button></div>
-
-<div class="subject"><span>⚡</span><h3>Physics</h3>
-<button onclick="showLesson('Physics')">Open lessons</button></div>
-
-<div class="subject"><span>💻</span><h3>Computer Studies</h3>
-<button onclick="showLesson('Computer Studies')">Open lessons</button></div>
-
-<div class="subject"><span>🌍</span><h3>Geography</h3>
-<button onclick="showLesson('Geography')">Open lessons</button></div>
-
-<div class="subject"><span>📜</span><h3>History</h3>
-<button onclick="showLesson('History')">Open lessons</button></div>
-
-</div>
-</section>
-
-<section id="lesson" class="card hidden">
-<h2 id="lessonTitle">Lessons</h2>
-<div id="lessonContent"></div>
-<img id="lessonImage" class="hidden" alt="Lesson image">
-<button onclick="startQuiz()">📝 Try a Quiz</button>
-</section>
-
-<section id="quiz" class="card hidden">
-<h2>Practice Quiz</h2>
-<p id="question">What is 2 + 2?</p>
-
-<button onclick="answer(4)">4</button>
-<button onclick="answer(5)">5</button>
-<button onclick="answer(6)">6</button>
-
-<p id="result"></p>
-<button onclick="startQuiz()">Try Again</button>
-</section>
-
-<section class="card">
-<h2>🖼️ Upload Lesson Images</h2>
-<p>Select an image to add to a lesson.</p>
-
-<select id="uploadSubject">
-<option>English</option>
-<option>Mathematics</option>
-<option>Biology</option>
-<option>Chemistry</option>
-<option>Physics</option>
-<option>Computer Studies</option>
-<option>Geography</option>
-<option>History</option>
+<label for="learningLevel">Choose your learning level</label>
+<select id="learningLevel">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+<option>Undergraduate</option>
+<option>Master's / Postgraduate</option>
+<option>PhD / Doctoral</option>
+<option>Lecturer / Professor</option>
+<option>Professional / Researcher</option>
 </select>
 
-<input id="imageTitle" placeholder="Lesson title">
-<textarea id="imageDescription"
-placeholder="Write your lesson notes here..." rows="4"></textarea>
-
-<label>Select an image:</label>
-<input type="file" id="imageFile" accept="image/*"
-onchange="previewUpload(event)">
-
-<img id="previewImage" class="hidden" alt="Image preview">
-
-<button onclick="saveLesson()">Save Lesson</button>
-<p id="uploadMessage"></p>
+<label for="search">Search subjects and lessons</label>
+<input id="search" placeholder="🔍 Search Mathematics, Biology, Algebra..." oninput="renderSubjects()">
 </section>
 
-<section class="card">
-<h2>📚 Saved Lessons</h2>
+<!-- SUBJECTS -->
+<section id="subjects">
+<h2>📚 Explore 20 Academic Subjects</h2>
+<p>Choose an area to discover its introductory learning materials.</p>
+<div class="subjects" id="subjectList"></div>
+</section>
+
+<!-- LESSON LIBRARY -->
+<section class="card hidden" id="library">
+<h2 id="libraryTitle">Learning Library</h2>
+<p id="libraryDescription"></p>
+<div id="lessonContent"></div>
+<button onclick="startQuiz()">📝 Practise this subject</button>
+<button onclick="closeLibrary()">Close</button>
+</section>
+
+<!-- QUIZ -->
+<section class="card hidden" id="quiz">
+<h2>📝 Knowledge Quiz</h2>
+<p id="quizSubject" class="tag"></p>
+<p id="quizProgress"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="quizResult" class="message" aria-live="polite"></p>
+<button id="nextButton" class="hidden" onclick="nextQuestion()">Next Question</button>
+<button id="restartButton" class="hidden" onclick="startQuiz()">Try Again</button>
+</section>
+
+<!-- UPLOAD -->
+<section class="card" id="upload">
+<h2>📤 Contribute Learning Materials</h2>
+<p>Teachers and contributors can add extra lessons to the local library.</p>
+
+<label for="uploadSubject">Subject</label>
+<select id="uploadSubject"></select>
+
+<label for="uploadLevel">Academic level</label>
+<select id="uploadLevel">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+<option>Undergraduate</option>
+<option>Master's / Postgraduate</option>
+<option>PhD / Doctoral</option>
+<option>Professional / Researcher</option>
+</select>
+
+<label for="uploadTitle">Lesson title</label>
+<input id="uploadTitle" placeholder="Enter lesson title">
+
+<label for="uploadNotes">Lesson notes</label>
+<textarea id="uploadNotes" rows="7"
+placeholder="Write your lesson explanations, examples and references here..."></textarea>
+
+<button onclick="saveLesson()">Save Additional Lesson</button>
+<p id="uploadMessage" class="message" aria-live="polite"></p>
+<p class="muted">Additional lessons are currently stored only in this browser.</p>
+</section>
+
+<!-- SAVED LESSONS -->
+<section class="card" id="saved">
+<h2>📖 My Additional Lessons</h2>
 <div id="savedLessons"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="card" id="about">
+<h2>About Ahmed Education Hub</h2>
+<p>
+Ahmed Education Hub is an open educational initiative
+designed to support learning, academic development,
+research and professional growth.
+</p>
+<p>
+Our mission is to make useful educational knowledge
+accessible to everyone, everywhere.
+</p>
+<p><strong>Our motto: Education Without Limits.</strong></p>
 </section>
 
 </main>
 
 <footer>
+<h3>🎓 AHMED EDUCATION HUB</h3>
+<p>EDUCATION WITHOUT LIMITS</p>
+<p>Knowledge for Everyone, Everywhere.</p>
 <p>© 2026 Ahmed Education Hub</p>
-<p>Learning for every student.</p>
-<p>Designed to support Nigerian students.</p>
 </footer>
 
 <script>
-let selectedImage = "";
-let currentSubject = "";
 
-function registerStudent(){
- let name=document.getElementById("studentName").value.trim();
- if(!name){
-  alert("Please enter your first name");
-  return;
- }
- document.getElementById("studentMessage").innerText=
- "Welcome, "+name+"! Start learning today.";
+// =================================
+// PRELOADED SUBJECTS AND LESSONS
+// =================================
+
+const subjects = [
+
+{
+name:"Mathematics",icon:"➗",category:"Sciences",
+lessons:[
+{
+title:"Introduction to Algebra",
+level:"Beginner",
+notes:`Algebra is a branch of mathematics that uses letters and symbols to represent unknown numbers.
+
+Example:
+x + 5 = 12
+
+Subtract 5 from both sides:
+x = 12 - 5
+x = 7
+
+Important algebra topics:
+• Variables and constants
+• Algebraic expressions
+• Linear equations
+• Quadratic equations
+• Inequalities
+• Functions
+
+Applications: Engineering, economics, computing and science.`
+}
+],
+quiz:[
+{q:"Solve x + 5 = 12.",a:["5","7","9"],c:1},
+{q:"What is 8 × 7?",a:["54","56","64"],c:1},
+{q:"What is the square of 9?",a:["18","72","81"],c:2}
+]
+},
+
+{
+name:"English Language",icon:"📖",category:"Languages",
+lessons:[
+{
+title:"Introduction to English Grammar",
+level:"Beginner",
+notes:`Grammar is the system of rules governing how words form sentences.
+
+Main parts of speech:
+
+1. Nouns: Names of people, places or things.
+2. Verbs: Express actions or states.
+3. Adjectives: Describe nouns.
+4. Adverbs: Modify verbs, adjectives or other adverbs.
+5. Pronouns: Replace nouns.
+6. Prepositions: Show relationships between words.
+7. Conjunctions: Connect words or clauses.
+
+Example:
+The intelligent student reads carefully.
+
+Further topics:
+Comprehension, essay writing, vocabulary, literature and communication.`
+}
+],
+quiz:[
+{q:"Which word is a noun?",a:["Run","Teacher","Beautiful"],c:1},
+{q:"What is the plural of child?",a:["Childs","Children","Childes"],c:1},
+{q:"Which word is a verb?",a:["Quickly","Write","Blue"],c:1}
+]
+},
+
+{
+name:"Biology",icon:"🧬",category:"Life Sciences",
+lessons:[
+{
+title:"Introduction to Cell Biology",
+level:"Beginner",
+notes:`Biology is the scientific study of living organisms.
+
+The cell is the basic structural and functional unit of life.
+
+Important cell structures:
+
+• Cell membrane: Controls movement of substances.
+• Cytoplasm: Contains cell components.
+• Nucleus: Contains genetic material.
+• Mitochondria: Important in cellular energy production.
+• Ribosomes: Help manufacture proteins.
+
+Major biological fields include genetics, ecology, anatomy, physiology and microbiology.`
+}
+],
+quiz:[
+{q:"What is the basic unit of life?",a:["Cell","Organ","Tissue"],c:0},
+{q:"Which organelle contains most cellular genetic material?",a:["Nucleus","Ribosome","Cell wall"],c:0},
+{q:"Which process do green plants use to make food?",a:["Respiration","Photosynthesis","Digestion"],c:1}
+]
+},
+
+{
+name:"Chemistry",icon:"⚗️",category:"Physical Sciences",
+lessons:[
+{
+title:"Introduction to Atomic Structure",
+level:"Beginner",
+notes:`Chemistry is the scientific study of matter and its transformations.
+
+Atoms contain three main subatomic particles:
+
+1. Protons: Positively charged.
+2. Neutrons: Have no electrical charge.
+3. Electrons: Negatively charged.
+
+Protons and neutrons are located in the nucleus. Electrons occupy regions around the nucleus.
+
+Important chemistry topics include:
+• Atomic structure
+• Chemical bonding
+• Periodic table
+• Acids and bases
+• Chemical reactions
+• Organic chemistry`
+}
+],
+quiz:[
+{q:"What is the chemical symbol for oxygen?",a:["O","Ox","Oy"],c:0},
+{q:"What is the charge of an electron?",a:["Positive","Negative","Neutral"],c:1},
+{q:"What is the atomic number of hydrogen?",a:["1","2","3"],c:0}
+]
+},
+
+{
+name:"Physics",icon:"⚡",category:"Physical Sciences",
+lessons:[
+{
+title:"Introduction to Motion",
+level:"Beginner",
+notes:`Physics studies matter, energy, motion and their interactions.
+
+Important concepts:
+
+1. Distance: Total path travelled.
+2. Displacement: Change in position with direction.
+3. Speed: Distance travelled per unit time.
+4. Velocity: Displacement per unit time.
+5. Acceleration: Rate of change of velocity.
+
+Average speed = Distance / Time.
+
+Other major topics include mechanics, electricity, magnetism, waves, optics and thermodynamics.`
+}
+],
+quiz:[
+{q:"What is the SI unit of force?",a:["Watt","Newton","Joule"],c:1},
+{q:"What is speed equal to?",a:["Distance / Time","Time / Distance","Mass / Volume"],c:0},
+{q:"What force attracts objects towards Earth?",a:["Gravity","Friction","Pressure"],c:0}
+]
+},
+
+{
+name:"Computer Science",icon:"💻",category:"Technology",
+lessons:[
+{
+title:"Introduction to Computer Science",
+level:"Beginner",
+notes:`Computer Science is the study of computation, algorithms, programming and information systems.
+
+Important areas include:
+
+• Programming
+• Algorithms
+• Data structures
+• Computer architecture
+• Databases
+• Artificial intelligence
+• Cybersecurity
+• Computer networks
+
+Computers use hardware and software to process information.`
+}
+],
+quiz:[
+{q:"What does CPU stand for?",a:["Central Processing Unit","Computer Power Unit","Central Program Utility"],c:0},
+{q:"Which is an input device?",a:["Monitor","Keyboard","Speaker"],c:1},
+{q:"Which language is commonly used for web page structure?",a:["HTML","SQL","C"],c:0}
+]
+},
+
+{
+name:"Engineering",icon:"⚙️",category:"Technology",
+lessons:[{
+title:"Introduction to Engineering",
+level:"Beginner",
+notes:`Engineering applies mathematics and scientific principles to solve practical problems.
+
+Major branches:
+• Civil Engineering
+• Mechanical Engineering
+• Electrical Engineering
+• Chemical Engineering
+• Computer Engineering
+• Biomedical Engineering
+
+Engineering involves design, testing, analysis, safety and innovation.`
+}],
+quiz:[
+{q:"Which branch focuses on roads and bridges?",a:["Civil Engineering","Chemical Engineering","Software Engineering"],c:0},
+{q:"Which subject is important in engineering?",a:["Mathematics","Astrology","Mythology"],c:0}
+]
+},
+
+{
+name:"Medicine and Health Sciences",icon:"🩺",category:"Health",
+lessons:[{
+title:"Introduction to Human Anatomy",
+level:"Beginner",
+notes:`Human anatomy is the study of the structure of the human body.
+
+Major body systems include:
+• Skeletal system
+• Muscular system
+• Nervous system
+• Cardiovascular system
+• Respiratory system
+• Digestive system
+• Urinary system
+• Endocrine system
+
+Anatomy studies structures, while physiology studies how those structures function.
+
+Clinical learning requires appropriate professional training and supervision.`
+}],
+quiz:[
+{q:"Which organ pumps blood around the body?",a:["Heart","Liver","Stomach"],c:0},
+{q:"Which system controls many body activities through nerve signals?",a:["Nervous system","Skeletal system","Digestive system"],c:0}
+]
+},
+
+{
+name:"Business Administration",icon:"🏢",category:"Business",
+lessons:[{
+title:"Introduction to Business Management",
+level:"Beginner",
+notes:`Business management involves coordinating people and resources to achieve organisational goals.
+
+Four key management functions:
+
+1. Planning
+2. Organising
+3. Leading
+4. Controlling
+
+Other topics include strategy, entrepreneurship, marketing, human resources and organisational behaviour.`
+}],
+quiz:[
+{q:"Which is a major management function?",a:["Planning","Guessing","Ignoring"],c:0},
+{q:"What is entrepreneurship?",a:["Creating and developing ventures","Avoiding business","Only buying goods"],c:0}
+]
+},
+
+{
+name:"Accounting and Finance",icon:"💰",category:"Business",
+lessons:[{
+title:"Introduction to Accounting",
+level:"Beginner",
+notes:`Accounting records, classifies, summarises and interprets financial transactions.
+
+The accounting equation is:
+
+Assets = Liabilities + Equity
+
+Common financial statements:
+• Statement of financial position
+• Income statement
+• Cash flow statement
+
+Accounting supports financial reporting and decision-making.`
+}],
+quiz:[
+{q:"What is the accounting equation?",a:["Assets = Liabilities + Equity","Assets = Sales + Expenses","Profit = Assets + Cash"],c:0},
+{q:"Which statement reports financial position?",a:["Balance sheet","Weather report","Sales poster"],c:0}
+]
+},
+
+{
+name:"Economics",icon:"📈",category:"Business",
+lessons:[{
+title:"Introduction to Economics",
+level:"Beginner",
+notes:`Economics studies how individuals and societies allocate scarce resources.
+
+Key concepts:
+• Scarcity
+• Opportunity cost
+• Supply and demand
+• Production
+• Consumption
+• Markets
+
+Microeconomics studies individual markets and decision-makers. Macroeconomics studies the economy as a whole.`
+}],
+quiz:[
+{q:"What does economics study?",a:["Resource allocation","Only sports","Only geography"],c:0},
+{q:"What is opportunity cost?",a:["The next best alternative forgone","Total population","A type of tax"],c:0}
+]
+},
+
+{
+name:"Law",icon:"⚖️",category:"Humanities",
+lessons:[{
+title:"Introduction to Legal Studies",
+level:"Beginner",
+notes:`Law is a system of rules recognised and enforced by a society or state.
+
+Major areas include:
+• Constitutional law
+• Criminal law
+• Contract law
+• Property law
+• International law
+• Human rights law
+
+Legal systems and procedures vary across countries. Always consult qualified legal professionals for legal advice.`
+}],
+quiz:[
+{q:"Which area studies the constitution?",a:["Constitutional law","Botany","Accounting"],c:0},
+{q:"Which area concerns agreements between parties?",a:["Contract law","Astronomy","Ecology"],c:0}
+]
+},
+
+{
+name:"Education",icon:"🎓",category:"Humanities",
+lessons:[{
+title:"Introduction to Educational Psychology",
+level:"Beginner",
+notes:`Educational psychology studies how people learn and how teaching can support learning.
+
+Important topics:
+• Learning theories
+• Motivation
+• Memory
+• Assessment
+• Classroom management
+• Individual differences
+
+Understanding learners helps educators improve teaching and learning outcomes.`
+}],
+quiz:[
+{q:"What does educational psychology study?",a:["Learning and teaching","Only buildings","Only weather"],c:0},
+{q:"Which is related to learning?",a:["Memory","Gravity","Mineralogy"],c:0}
+]
+},
+
+{
+name:"Geography",icon:"🌍",category:"Earth Sciences",
+lessons:[{
+title:"Introduction to Physical Geography",
+level:"Beginner",
+notes:`Physical geography studies natural features and processes of Earth.
+
+Major topics:
+• Weather and climate
+• Landforms
+• Rivers and oceans
+• Soils
+• Ecosystems
+• Natural hazards
+
+Human geography studies people, places and human-environment relationships.`
+}],
+quiz:[
+{q:"What does physical geography study?",a:["Natural Earth processes","Only grammar","Only business"],c:0},
+{q:"Which is a landform?",a:["Mountain","Keyboard","Invoice"],c:0}
+]
+},
+
+{
+name:"History",icon:"📜",category:"Humanities",
+lessons:[{
+title:"Introduction to Historical Studies",
+level:"Beginner",
+notes:`History is the systematic study of past human events and societies.
+
+Historians examine:
+• Written records
+• Oral traditions
+• Archaeological evidence
+• Photographs
+• Archives
+• Historical artefacts
+
+Historical sources must be evaluated for reliability, context and perspective.`
+}],
+quiz:[
+{q:"What does history study?",a:["The human past","Future weather","Only mathematics"],c:0},
+{q:"Which can be a historical source?",a:["An archive","A calculator only","A modern shopping list"],c:0}
+]
+},
+
+{
+name:"Political Science",icon:"🏛️",category:"Social Sciences",
+lessons:[{
+title:"Introduction to Political Science",
+level:"Beginner",
+notes:`Political Science studies government, political institutions, power and public policy.
+
+Major areas:
+• Political theory
+• Comparative politics
+• International relations
+• Public administration
+• Political economy
+• Political behaviour
+
+It helps explain how societies make collective decisions.`
+}],
+quiz:[
+{q:"What does Political Science study?",a:["Politics and government","Only chemistry","Only anatomy"],c:0},
+{q:"Which is a political institution?",a:["Parliament","Mitochondrion","Ribosome"],c:0}
+]
+},
+
+{
+name:"Sociology",icon:"👥",category:"Social Sciences",
+lessons:[{
+title:"Introduction to Sociology",
+level:"Beginner",
+notes:`Sociology is the systematic study of society, social relationships and institutions.
+
+Major topics:
+• Culture
+• Socialisation
+• Family
+• Social inequality
+• Social change
+• Education
+• Religion
+• Social institutions
+
+Sociological research uses systematic methods to understand social life.`
+}],
+quiz:[
+{q:"What does sociology study?",a:["Society","Only electricity","Only plants"],c:0},
+{q:"Which is a social institution?",a:["Family","Atom","Galaxy"],c:0}
+]
+},
+
+{
+name:"Psychology",icon:"🧠",category:"Social Sciences",
+lessons:[{
+title:"Introduction to Psychology",
+level:"Beginner",
+notes:`Psychology is the scientific study of behaviour and mental processes.
+
+Major branches:
+• Cognitive psychology
+• Developmental psychology
+• Social psychology
+• Clinical psychology
+• Educational psychology
+• Biological psychology
+
+Research methods help psychologists investigate behaviour and mental processes.`
+}],
+quiz:[
+{q:"What does psychology study?",a:["Behaviour and mental processes","Only rocks","Only finance"],c:0},
+{q:"Which is a branch of psychology?",a:["Cognitive psychology","Civil engineering","Cartography"],c:0}
+]
+},
+
+{
+name:"Agricultural Science",icon:"🌱",category:"Applied Sciences",
+lessons:[{
+title:"Introduction to Agricultural Science",
+level:"Beginner",
+notes:`Agricultural science applies scientific knowledge to crop production, animal production and agricultural systems.
+
+Major areas:
+• Soil science
+• Crop science
+• Animal science
+• Agricultural economics
+• Farm management
+• Agricultural technology
+
+Agriculture contributes to food security and economic development.`
+}],
+quiz:[
+{q:"What does soil science study?",a:["Soil properties","Stars","Computer code"],c:0},
+{q:"Which is an agricultural activity?",a:["Crop production","Web browsing","Bank auditing"],c:0}
+]
+},
+
+{
+name:"Philosophy",icon:"💡",category:"Humanities",
+lessons:[{
+title:"Introduction to Philosophy",
+level:"Beginner",
+notes:`Philosophy examines fundamental questions about knowledge, reality, reasoning, ethics and existence.
+
+Major branches:
+• Metaphysics
+• Epistemology
+• Ethics
+• Logic
+• Political philosophy
+• Aesthetics
+
+Philosophy develops critical thinking and careful reasoning.`
+}],
+quiz:[
+{q:"Which branch studies knowledge?",a:["Epistemology","Botany","Geology"],c:0},
+{q:"Which branch studies right and wrong?",a:["Ethics","Mechanics","Accounting"],c:0}
+]
+},
+
+{
+name:"Statistics",icon:"📊",category:"Mathematics",
+lessons:[{
+title:"Introduction to Statistics",
+level:"Beginner",
+notes:`Statistics is the science of collecting, organising, analysing and interpreting data.
+
+Important concepts:
+• Population and sample
+• Mean, median and mode
+• Range and variance
+• Probability
+• Data visualisation
+• Hypothesis testing
+
+Statistics is widely used in science, business, health and research.`
+}],
+quiz:[
+{q:"What is the mean of 2, 4 and 6?",a:["3","4","6"],c:1},
+{q:"What does statistics help us analyse?",a:["Data","Only buildings","Only languages"],c:0}
+]
+},
+
+{
+name:"Architecture and Building Technology",icon:"🏗️",category:"Technology",
+lessons:[{
+title:"Introduction to Architecture",
+level:"Beginner",
+notes:`Architecture involves the planning and design of buildings and spaces.
+
+Important areas:
+• Architectural design
+• Building materials
+• Construction technology
+• Environmental design
+• Structural principles
+• Urban planning
+
+Architecture combines creativity, technical knowledge and human needs.`
+}],
+quiz:[
+{q:"What does architecture primarily involve?",a:["Designing buildings and spaces","Studying grammar","Recording accounts"],c:0},
+{q:"Which is a building material?",a:["Concrete","Oxygen only","Software"],c:0}
+]
 }
 
-function filterSubjects(){
- let q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".subject").forEach(s=>{
-  s.style.display=s.innerText.toLowerCase().includes(q)
-  ?"block":"none";
+];
+
+// =================================
+// APPLICATION FUNCTIONS
+// =================================
+
+let activeSubject = "";
+let activeQuestions = [];
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function welcomeLearner(){
+ const name=document.getElementById("learnerName").value.trim();
+ const level=document.getElementById("learningLevel").value;
+
+ if(!name){
+  document.getElementById("welcomeMessage").textContent=
+  "Please enter your name first.";
+  return;
+ }
+
+ document.getElementById("welcomeMessage").textContent=
+  "Welcome, "+name+"! Your "+level+" learning journey starts now.";
+}
+
+function renderSubjects(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const area=document.getElementById("subjectList");
+ area.innerHTML="";
+
+ const filtered=subjects.filter(s=>
+  (s.name+" "+s.category+" "+s.lessons.map(l=>l.title).join(" "))
+  .toLowerCase().includes(search)
+ );
+
+ if(!filtered.length){
+  area.textContent="No matching subjects found.";
+  return;
+ }
+
+ filtered.forEach(s=>{
+  const div=document.createElement("div");
+  div.className="subject";
+
+  const icon=document.createElement("div");
+  icon.className="emoji";
+  icon.textContent=s.icon;
+
+  const title=document.createElement("h3");
+  title.textContent=s.name;
+
+  const category=document.createElement("small");
+  category.textContent=s.category;
+
+  const btn=document.createElement("button");
+  btn.textContent="Open Subject";
+  btn.onclick=()=>openSubject(s.name);
+
+  div.append(icon,title,category,btn);
+  area.appendChild(div);
  });
 }
 
-function getLessons(){
+function getExtraLessons(){
  try{
-  return JSON.parse(localStorage.getItem("ahmedLessons")||"[]");
+  return JSON.parse(localStorage.getItem("ahmedExtraLessons")||"[]");
  }catch(e){
   return [];
  }
 }
 
-function showLesson(subject){
- currentSubject=subject;
- document.getElementById("lesson").classList.remove("hidden");
+function openSubject(name){
+ activeSubject=name;
+ const subject=subjects.find(s=>s.name===name);
+ const extra=getExtraLessons().filter(x=>x.subject===name);
+
+ document.getElementById("library").classList.remove("hidden");
  document.getElementById("quiz").classList.add("hidden");
- document.getElementById("lessonTitle").innerText=subject+" Lessons";
+ document.getElementById("libraryTitle").textContent=
+ subject.icon+" "+subject.name+" Learning Library";
 
- let lessons=getLessons().filter(x=>x.subject===subject);
- let content=document.getElementById("lessonContent");
- let image=document.getElementById("lessonImage");
+ document.getElementById("libraryDescription").textContent=
+ "Explore lessons and learning materials in "+subject.name+".";
 
- if(lessons.length===0){
-  content.innerHTML="<p>Welcome to "+subject+
-  ". New lessons will be added soon. Please check again.</p>";
-  image.classList.add("hidden");
+ const area=document.getElementById("lessonContent");
+ area.innerHTML="";
+
+ [...subject.lessons,...extra].forEach(item=>{
+  const div=document.createElement("div");
+  div.className="lesson";
+
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+
+  const level=document.createElement("span");
+  level.className="tag";
+  level.textContent=item.level||"Additional Lesson";
+
+  const notes=document.createElement("p");
+  notes.textContent=item.notes||item.description;
+
+  div.append(title,level,notes);
+  area.appendChild(div);
+ });
+
+ document.getElementById("library").scrollIntoView({behavior:"smooth"});
+}
+
+function closeLibrary(){
+ document.getElementById("library").classList.add("hidden");
+ document.getElementById("quiz").classList.add("hidden");
+}
+
+// =================================
+// QUIZ SYSTEM
+// =================================
+
+function startQuiz(){
+ const subject=subjects.find(s=>s.name===activeSubject);
+
+ if(!subject){
+  alert("Please open a subject first.");
+  return;
+ }
+
+ activeQuestions=subject.quiz;
+ questionIndex=0;
+ score=0;
+
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("quizSubject").textContent=activeSubject;
+ document.getElementById("restartButton").classList.add("hidden");
+
+ showQuestion();
+ document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion(){
+ answered=false;
+ const q=activeQuestions[questionIndex];
+
+ document.getElementById("quizProgress").textContent=
+ "Question "+(questionIndex+1)+" of "+activeQuestions.length;
+
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("nextButton").classList.add("hidden");
+
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+
+ q.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.textContent=answer;
+  btn.onclick=()=>checkAnswer(index);
+  area.appendChild(btn);
+ });
+}
+
+function checkAnswer(index){
+ if(answered)return;
+ answered=true;
+
+ const q=activeQuestions[questionIndex];
+
+ if(index===q.c){
+  score++;
+  document.getElementById("quizResult").textContent="Correct! Well done.";
  }else{
-  content.innerHTML="";
-  image.classList.add("hidden");
-
-  lessons.forEach(item=>{
-   let div=document.createElement("div");
-   div.className="lesson-item";
-   let title=document.createElement("h3");
-   title.textContent=item.title;
-   let description=document.createElement("p");
-   description.textContent=item.description;
-   div.append(title,description);
-   content.appendChild(div);
-
-   if(item.image){
-    let img=document.createElement("img");
-    img.src=item.image;
-    img.alt=item.title;
-    img.style.width="100%";
-    img.style.maxHeight="300px";
-    img.style.objectFit="contain";
-    content.appendChild(img);
-   }
-  });
+  document.getElementById("quizResult").textContent=
+  "Not quite. Correct answer: "+q.a[q.c];
  }
 
- document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
+ document.querySelectorAll("#answers button").forEach(b=>{
+  b.disabled=true;
+ });
+
+ if(questionIndex<activeQuestions.length-1){
+  document.getElementById("nextButton").classList.remove("hidden");
+ }else{
+  document.getElementById("quizResult").textContent+=
+  " Final score: "+score+" out of "+activeQuestions.length+".";
+  document.getElementById("restartButton").classList.remove("hidden");
+ }
 }
 
-function previewUpload(event){
- let file=event.target.files[0];
- if(!file)return;
-
- if(!file.type.startsWith("image/")){
-  alert("Please select an image file.");
-  event.target.value="";
-  return;
- }
-
- if(file.size>1024*1024){
-  alert("Please choose an image smaller than 1 MB.");
-  event.target.value="";
-  return;
- }
-
- let reader=new FileReader();
- reader.onload=function(){
-  selectedImage=reader.result;
-  let preview=document.getElementById("previewImage");
-  preview.src=selectedImage;
-  preview.classList.remove("hidden");
- };
- reader.readAsDataURL(file);
+function nextQuestion(){
+ questionIndex++;
+ showQuestion();
 }
+
+// =================================
+// ADDITIONAL LESSONS
+// =================================
 
 function saveLesson(){
- let subject=document.getElementById("uploadSubject").value;
- let title=document.getElementById("imageTitle").value.trim();
- let description=document.getElementById("imageDescription").value.trim();
+ const subject=document.getElementById("uploadSubject").value;
+ const level=document.getElementById("uploadLevel").value;
+ const title=document.getElementById("uploadTitle").value.trim();
+ const notes=document.getElementById("uploadNotes").value.trim();
 
- if(!title || !description){
-  alert("Enter a lesson title and lesson notes.");
+ const message=document.getElementById("uploadMessage");
+
+ if(!title||!notes){
+  message.textContent="Please enter a title and lesson notes.";
   return;
  }
 
- let lessons=getLessons();
+ const lessons=getExtraLessons();
+
  lessons.push({
+  id:Date.now().toString(),
   subject:subject,
+  level:level,
   title:title,
-  description:description,
-  image:selectedImage
+  notes:notes
  });
 
  try{
-  localStorage.setItem("ahmedLessons",JSON.stringify(lessons));
-  document.getElementById("uploadMessage").innerText=
-  "Lesson saved successfully!";
-  document.getElementById("imageTitle").value="";
-  document.getElementById("imageDescription").value="";
-  document.getElementById("imageFile").value="";
-  document.getElementById("previewImage").classList.add("hidden");
-  selectedImage="";
-  displaySavedLessons();
+  localStorage.setItem("ahmedExtraLessons",JSON.stringify(lessons));
+
+  message.textContent="Lesson saved successfully!";
+
+  document.getElementById("uploadTitle").value="";
+  document.getElementById("uploadNotes").value="";
+
+  showSavedLessons();
+
  }catch(e){
-  alert("Browser storage is full. Try a smaller image.");
+  message.textContent=
+  "Browser storage is full. Please remove some saved lessons.";
  }
 }
 
-function displaySavedLessons(){
- let area=document.getElementById("savedLessons");
+function showSavedLessons(){
+ const area=document.getElementById("savedLessons");
  area.innerHTML="";
- getLessons().forEach(item=>{
-  let div=document.createElement("div");
-  div.className="lesson-item";
-  let heading=document.createElement("h3");
-  heading.textContent=item.subject+" - "+item.title;
-  div.appendChild(heading);
+
+ const lessons=getExtraLessons();
+
+ if(!lessons.length){
+  area.textContent="No additional lessons saved yet.";
+  return;
+ }
+
+ lessons.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="lesson";
+
+  const title=document.createElement("h3");
+  title.textContent=item.subject+" - "+item.title;
+
+  const level=document.createElement("span");
+  level.className="tag";
+  level.textContent=item.level;
+
+  const open=document.createElement("button");
+  open.textContent="Open Subject";
+  open.onclick=()=>openSubject(item.subject);
+
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.className="danger";
+
+  del.onclick=()=>{
+   if(!confirm("Delete this additional lesson?"))return;
+
+   const updated=getExtraLessons().filter(x=>x.id!==item.id);
+   localStorage.setItem("ahmedExtraLessons",JSON.stringify(updated));
+
+   showSavedLessons();
+
+   if(activeSubject)openSubject(activeSubject);
+  };
+
+  div.append(title,level,document.createElement("br"),open,del);
   area.appendChild(div);
  });
 }
 
-function startQuiz(){
- document.getElementById("quiz").classList.remove("hidden");
- document.getElementById("result").innerText="";
- document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
-}
+// =================================
+// INITIALISE WEBSITE
+// =================================
 
-function answer(n){
- document.getElementById("result").innerText=
- n===4?"Correct! Well done!":"Not quite. Try again!";
-}
+subjects.forEach(s=>{
+ const option=document.createElement("option");
+ option.value=s.name;
+ option.textContent=s.name;
+ document.getElementById("uploadSubject").appendChild(option);
+});
 
-displaySavedLessons();
+renderSubjects();
+showSavedLessons();
+
 </script>
 
 </body>
