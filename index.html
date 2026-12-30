@@ -1,2 +1,693 @@
-const SUPABASE_URL = "https://qrytneifyhbscrvlzurg.supabase.co";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_COPIED_PUBLISHABLE_KEY_HERE";
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Education Hub</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #243047;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(120deg,#092d62,#1765c1);
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 26px;
+}
+
+header p {
+  margin-top: 5px;
+}
+
+nav {
+  background: #082752;
+  padding: 12px;
+  text-align: center;
+}
+
+nav button {
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+main {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+h2 {
+  color: #123c78;
+  margin-bottom: 12px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 14px;
+  border: 1px solid #ccd5e2;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 90px;
+}
+
+.btn {
+  background: #1765c1;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px 3px;
+}
+
+.btn:hover {
+  background: #092d62;
+}
+
+.secondary {
+  background: #52657e;
+}
+
+.danger {
+  background: #b52c37;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+}
+
+.course {
+  background: #f7faff;
+  padding: 17px;
+  border-radius: 10px;
+  border: 1px solid #dce6f3;
+}
+
+.course h3 {
+  color: #1765c1;
+  margin-bottom: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.notice {
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background: #e7f1ff;
+  color: #123c78;
+}
+
+footer {
+  background: #092d62;
+  color: white;
+  padding: 22px;
+  text-align: center;
+  margin-top: 35px;
+}
+
+small {
+  color: #65758b;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Ahmed Education Hub</h1>
+  <p>Learn Today, Lead Tomorrow</p>
+  <p>Quality Education for Nigerian Students</p>
+</header>
+
+<nav>
+  <button onclick="showSection('home')">Home</button>
+  <button onclick="showSection('courses')">Courses</button>
+  <button onclick="showSection('account')">My Account</button>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<main>
+
+<div id="message" class="notice hidden"></div>
+
+<!-- HOME -->
+<section id="home">
+  <div class="card">
+    <h2>Welcome to Ahmed Education Hub</h2>
+    <p>
+      Your online learning platform for Nigerian students.
+      Study school subjects, explore courses and improve
+      your knowledge.
+    </p>
+    <button class="btn" onclick="showSection('courses')">
+      Explore Courses
+    </button>
+    <button class="btn secondary" onclick="showSection('account')">
+      Student Login
+    </button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>📚 Online Courses</h3>
+      <p>Explore educational subjects and lessons.</p>
+    </div>
+
+    <div class="card">
+      <h3>🎓 Student Accounts</h3>
+      <p>Create your account and access learning.</p>
+    </div>
+
+    <div class="card">
+      <h3>📝 Practice</h3>
+      <p>Improve your understanding through study.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="hidden">
+  <div class="card">
+    <h2>Available Courses</h2>
+    <p>Explore courses available on the platform.</p>
+    <div id="courseList" class="grid">
+      <p>Loading courses...</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="account" class="hidden">
+
+  <div class="card" id="authArea">
+    <h2>Student Registration</h2>
+
+    <form id="registerForm">
+      <label>Full Name</label>
+      <input id="regName" required placeholder="Enter your full name">
+
+      <label>Email Address</label>
+      <input id="regEmail" type="email" required placeholder="Enter email">
+
+      <label>Password</label>
+      <input id="regPassword" type="password" minlength="6"
+      required placeholder="Create password">
+
+      <button class="btn" type="submit">Create Account</button>
+    </form>
+
+    <hr>
+
+    <h2>Student Login</h2>
+
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input id="loginEmail" type="email" required>
+
+      <label>Password</label>
+      <input id="loginPassword" type="password" required>
+
+      <button class="btn" type="submit">Login</button>
+    </form>
+  </div>
+
+  <div id="studentDashboard" class="card hidden">
+    <h2>Student Dashboard</h2>
+    <p>Welcome, <strong id="studentName">Student</strong></p>
+    <p id="studentEmail"></p>
+
+    <h3>My Enrolled Courses</h3>
+    <div id="myCourses"></div>
+
+    <button class="btn" onclick="showSection('courses')">
+      Browse More Courses
+    </button>
+  </div>
+
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="hidden">
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+    <p>Manage educational courses.</p>
+
+    <form id="courseForm">
+      <label>Course Title</label>
+      <input id="courseTitle" required>
+
+      <label>Subject</label>
+      <input id="courseSubject" required>
+
+      <label>Education Level</label>
+      <select id="courseLevel">
+        <option>Primary</option>
+        <option>Junior Secondary</option>
+        <option>Senior Secondary</option>
+        <option>University</option>
+      </select>
+
+      <label>Course Description</label>
+      <textarea id="courseDescription" required></textarea>
+
+      <button class="btn" type="submit">Add Course</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>Ahmed Education Hub</h3>
+  <p>Learning for every student.</p>
+  <p>© 2026 Ahmed Education Hub</p>
+</footer>
+
+<script>
+
+// =====================================
+// SUPABASE CONFIGURATION
+// =====================================
+
+const SUPABASE_URL =
+"https://qrytneifyhbscrvlzurg.supabase.co";
+
+const SUPABASE_ANON_KEY =
+"PASTE_YOUR_COPIED_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+// =====================================
+// GENERAL FUNCTIONS
+// =====================================
+
+let currentUser = null;
+let currentRole = "student";
+
+function showMessage(message) {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.classList.remove("hidden");
+}
+
+function hideMessage() {
+  document.getElementById("message").classList.add("hidden");
+}
+
+function showSection(id) {
+  hideMessage();
+
+  ["home","courses","account","admin"].forEach(section => {
+    document.getElementById(section).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+
+  if (id === "courses") loadCourses();
+  if (id === "account") updateAccountDisplay();
+}
+
+function updateAccountDisplay() {
+  const auth = document.getElementById("authArea");
+  const dashboard = document.getElementById("studentDashboard");
+
+  if (currentUser) {
+    auth.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    loadMyCourses();
+  } else {
+    auth.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+  }
+}
+
+// =====================================
+// STUDENT REGISTRATION
+// =====================================
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name
+      }
+    }
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    currentUser = data.user;
+    await updateUser();
+    showMessage("Registration successful!");
+    showSection("account");
+  } else {
+    showMessage("Registration received. Check your email to confirm your account, then log in.");
+  }
+
+  this.reset();
+});
+
+// =====================================
+// STUDENT LOGIN
+// =====================================
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  currentUser = data.user;
+
+  await updateUser();
+
+  showMessage("Login successful!");
+
+  showSection("account");
+
+  this.reset();
+});
+
+// =====================================
+// LOAD USER PROFILE
+// =====================================
+
+async function updateUser() {
+
+  if (!currentUser) return;
+
+  document.getElementById("studentName").textContent =
+    currentUser.user_metadata?.full_name || "Student";
+
+  document.getElementById("studentEmail").textContent =
+    currentUser.email;
+
+  // Read the role from the protected profiles table.
+  // Students cannot grant themselves admin privileges.
+
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("role")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  currentRole = !error && data?.role === "admin"
+    ? "admin" : "student";
+
+  const adminButton = document.getElementById("admin");
+
+  if (currentRole === "admin") {
+    document.getElementById("admin").classList.remove("hidden");
+  } else {
+    document.getElementById("admin").classList.add("hidden");
+  }
+
+  updateAccountDisplay();
+}
+
+// =====================================
+// LOAD COURSES
+// =====================================
+
+async function loadCourses() {
+
+  const list = document.getElementById("courseList");
+
+  list.innerHTML = "<p>Loading courses...</p>";
+
+  const { data, error } = await supabaseClient
+    .from("courses")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.innerHTML = "<p>Unable to load courses. Check your Supabase tables and policies.</p>";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "<p>No courses available yet.</p>";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(course => {
+
+    const card = document.createElement("div");
+    card.className = "course";
+
+    const title = document.createElement("h3");
+    title.textContent = course.title;
+
+    const subject = document.createElement("p");
+    subject.textContent = "Subject: " + (course.subject || "General");
+
+    const level = document.createElement("p");
+    level.textContent = "Level: " + (course.level || "General");
+
+    const description = document.createElement("p");
+    description.textContent = course.description || "";
+
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = "Enroll Now";
+    button.onclick = () => enrollCourse(course.id);
+
+    card.append(title, subject, level, description, button);
+    list.appendChild(card);
+  });
+}
+
+// =====================================
+// ENROLL IN COURSE
+// =====================================
+
+async function enrollCourse(courseId) {
+
+  if (!currentUser) {
+    showMessage("Please log in before enrolling.");
+    showSection("account");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("enrollments")
+    .insert({
+      user_id: currentUser.id,
+      course_id: courseId
+    });
+
+  if (error) {
+    showMessage(error.code === "23505"
+      ? "You are already enrolled in this course."
+      : error.message);
+    return;
+  }
+
+  showMessage("Course enrollment successful!");
+  loadMyCourses();
+}
+
+// =====================================
+// MY COURSES
+// =====================================
+
+async function loadMyCourses() {
+
+  if (!currentUser) return;
+
+  const box = document.getElementById("myCourses");
+
+  const { data, error } = await supabaseClient
+    .from("enrollments")
+    .select("course_id, courses(title, subject)")
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    box.textContent = "Unable to load your courses.";
+    return;
+  }
+
+  box.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    box.textContent = "You have not enrolled in any courses yet.";
+    return;
+  }
+
+  data.forEach(item => {
+
+    const p = document.createElement("p");
+
+    p.textContent = item.courses
+      ? item.courses.title + " - " + item.courses.subject
+      : "Course information unavailable";
+
+    box.appendChild(p);
+  });
+}
+
+// =====================================
+// ADMIN ADD COURSE
+// =====================================
+
+document.getElementById("courseForm")
+.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  if (!currentUser || currentRole !== "admin") {
+    showMessage("Only authorised administrators can add courses.");
+    return;
+  }
+
+  const course = {
+    title: document.getElementById("courseTitle").value.trim(),
+    subject: document.getElementById("courseSubject").value.trim(),
+    level: document.getElementById("courseLevel").value,
+    description: document.getElementById("courseDescription").value.trim()
+  };
+
+  const { error } = await supabaseClient
+    .from("courses")
+    .insert(course);
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  showMessage("Course added successfully!");
+
+  this.reset();
+
+  loadCourses();
+});
+
+// =====================================
+// LOGOUT
+// =====================================
+
+async function logout() {
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentRole = "student";
+
+  document.getElementById("admin").classList.add("hidden");
+
+  updateAccountDisplay();
+
+  showMessage("You have logged out.");
+
+  showSection("home");
+}
+
+// =====================================
+// RESTORE LOGIN SESSION
+// =====================================
+
+async function initializeWebsite() {
+
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    currentUser = data.session.user;
+    await updateUser();
+  }
+
+  loadCourses();
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    currentRole = "student";
+    updateAccountDisplay();
+  }
+
+});
+
+initializeWebsite();
+
+</script>
+
+</body>
+</html>
