@@ -1,37 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Education Hub</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17233c}
 header{background:#123c78;color:white;padding:25px 18px}
 header h1{margin:0;font-size:25px}
-header p{margin-bottom:0}
 main{padding:18px;max-width:850px;margin:auto}
-.welcome{background:white;padding:20px;border-radius:14px;margin-bottom:20px}
+section,.subject{background:white;padding:20px;border-radius:12px;margin-bottom:15px}
 h2{color:#123c78}
-.search{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:16px}
-.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.subject{background:white;border-radius:12px;padding:18px;text-align:center;border:1px solid #e1e6ef}
-.subject span{font-size:30px}
-.subject h3{margin-bottom:5px}
-button{background:#1765c1;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#1765c1;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer;margin:4px}
 button:hover{background:#0c4388}
-#lesson,#quiz{background:white;padding:20px;border-radius:12px;margin-top:20px}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.subject{text-align:center;border:1px solid #e1e6ef}
+.subject span{font-size:30px}
+.search{width:100%}
+#lesson,#quiz{margin-top:20px}
 footer{text-align:center;padding:25px;color:#667}
+.hidden{display:none}
+#message{padding:10px;color:#123c78}
 @media(min-width:600px){.subjects{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>🎓 AHMED EDUCATION HUB</h1>
 <p>Learn Today, Lead Tomorrow!</p>
 </header>
 
 <main>
+
+<section id="authSection">
+<h2>Student Account</h2>
+
+<p>Create an account or sign in to continue learning.</p>
+
+<input id="email" type="email" placeholder="Enter your email" autocomplete="email">
+
+<input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+
+<p id="message" role="status" aria-live="polite"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<h2>Welcome to your dashboard!</h2>
+<p id="studentEmail"></p>
+<button onclick="logout()">Logout</button>
+</section>
+
 <section class="welcome">
 <h2>Welcome, Students!</h2>
 <p>Your online learning centre for Nigerian students.</p>
@@ -39,15 +68,25 @@ footer{text-align:center;padding:25px;color:#667}
 </section>
 
 <h2>Explore Subjects</h2>
+
 <div class="subjects" id="subjects">
+
 <div class="subject"><span>📖</span><h3>English</h3><button onclick="showLesson('English')">Open lessons</button></div>
+
 <div class="subject"><span>➗</span><h3>Mathematics</h3><button onclick="showLesson('Mathematics')">Open lessons</button></div>
+
 <div class="subject"><span>🧬</span><h3>Biology</h3><button onclick="showLesson('Biology')">Open lessons</button></div>
+
 <div class="subject"><span>⚗️</span><h3>Chemistry</h3><button onclick="showLesson('Chemistry')">Open lessons</button></div>
+
 <div class="subject"><span>⚡</span><h3>Physics</h3><button onclick="showLesson('Physics')">Open lessons</button></div>
+
 <div class="subject"><span>💻</span><h3>Computer Studies</h3><button onclick="showLesson('Computer Studies')">Open lessons</button></div>
+
 <div class="subject"><span>🌍</span><h3>Geography</h3><button onclick="showLesson('Geography')">Open lessons</button></div>
+
 <div class="subject"><span>📜</span><h3>History</h3><button onclick="showLesson('History')">Open lessons</button></div>
+
 </div>
 
 <section id="lesson" hidden>
@@ -64,6 +103,7 @@ footer{text-align:center;padding:25px;color:#667}
 <button onclick="answer(6)">6</button>
 <p id="result"></p>
 </section>
+
 </main>
 
 <footer>
@@ -72,29 +112,143 @@ footer{text-align:center;padding:25px;color:#667}
 </footer>
 
 <script>
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://qrytneifyhbscrvlzurg.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_5XXqXuX4Yz1COXXn21x0yg_0iZz6HEr";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_ANON_KEY
+);
+
+// STUDENT REGISTRATION
+async function register(){
+const email = document.getElementById('email').value.trim();
+const password = document.getElementById('password').value;
+const message = document.getElementById('message');
+
+if(!email || password.length < 8){
+message.innerText = "Enter a valid email and password of at least 8 characters.";
+return;
+}
+
+message.innerText = "Creating your account...";
+
+const {data,error} = await db.auth.signUp({
+email,
+password,
+options:{
+emailRedirectTo:"https://a481198.github.io/ahmed--education--hub/"
+}
+});
+
+if(error){
+message.innerText = error.message;
+return;
+}
+
+if(data.session){
+message.innerText = "Registration successful!";
+}else{
+message.innerText = "Registration received. Check your email to confirm your account.";
+}
+}
+
+// STUDENT LOGIN
+async function login(){
+const email = document.getElementById('email').value.trim();
+const password = document.getElementById('password').value;
+const message = document.getElementById('message');
+
+message.innerText = "Signing in...";
+
+const {error} = await db.auth.signInWithPassword({
+email,
+password
+});
+
+if(error){
+message.innerText = error.message;
+}
+}
+
+// STUDENT LOGOUT
+async function logout(){
+const {error} = await db.auth.signOut();
+if(error){
+document.getElementById('message').innerText = error.message;
+}
+}
+
+// UPDATE STUDENT DASHBOARD
+function updateDashboard(user){
+const authSection = document.getElementById('authSection');
+const dashboard = document.getElementById('dashboard');
+
+if(user){
+authSection.classList.add('hidden');
+dashboard.classList.remove('hidden');
+document.getElementById('studentEmail').innerText =
+"Logged in as: " + user.email;
+}else{
+authSection.classList.remove('hidden');
+dashboard.classList.add('hidden');
+}
+}
+
+// CHECK LOGIN STATUS
+async function checkSession(){
+const {data,error} = await db.auth.getSession();
+
+if(error){
+document.getElementById('message').innerText = error.message;
+return;
+}
+
+updateDashboard(data.session?.user || null);
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+updateDashboard(session?.user || null);
+});
+
+checkSession();
+
+// SUBJECT SEARCH
 function filterSubjects(){
 let q=document.getElementById('search').value.toLowerCase();
+
 document.querySelectorAll('.subject').forEach(s=>{
 s.style.display=s.innerText.toLowerCase().includes(q)?'block':'none';
 });
 }
+
+// LESSONS
 function showLesson(subject){
 document.getElementById('lesson').hidden=false;
 document.getElementById('quiz').hidden=true;
+
 document.getElementById('lessonTitle').innerText=subject+' Lessons';
+
 document.getElementById('lessonText').innerText=
 'Welcome to '+subject+'. Study this subject regularly, read your notes and practise questions. More detailed lessons will be added.';
+
 document.getElementById('lesson').scrollIntoView({behavior:'smooth'});
 }
+
+// QUIZ
 function startQuiz(){
 document.getElementById('quiz').hidden=false;
 document.getElementById('result').innerText='';
 document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
 }
+
 function answer(n){
 document.getElementById('result').innerText=
 n===4?'Correct! Well done!':'Not quite. Try again!';
 }
 </script>
+
 </body>
 </html>
